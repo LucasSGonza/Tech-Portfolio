@@ -142,14 +142,14 @@ export const HomePage: React.FC = () => {
                 />
               </Box>
             ))}
-            <Box component="li">
-              <GitHubProfileCard
-                href={PROFILE.githubUrl}
-                title={t.projects.githubCard.title}
-                description={t.projects.githubCard.description}
-                opensInNewTabLabel={t.projects.githubCard.opensInNewTab}
-              />
-            </Box>
+          </Box>
+          <Box sx={{ mt: 2 }}>
+            <GitHubProfileCard
+              href={PROFILE.githubUrl}
+              title={t.projects.githubCard.title}
+              description={t.projects.githubCard.description}
+              opensInNewTabLabel={t.projects.githubCard.opensInNewTab}
+            />
           </Box>
         </ContentSection>
       </Box>

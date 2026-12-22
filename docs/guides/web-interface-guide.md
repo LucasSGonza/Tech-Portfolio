@@ -17,7 +17,7 @@ Portfólio pessoal em **uma página única de rolagem**, no estilo de sites de d
   - **Tecnologias:** grade de `TechCard` (2/3/4/6 colunas em `xs`/`sm`/`md`/`lg`).
   - **Experiências:** `ExperienceTimeline`, um card por empresa (nome e local) com os cargos em uma linha do tempo vertical, feita só com `@mui/material`: cada cargo tem marcador (e, exceto o último de cada empresa, uma linha até o próximo), título, vínculo, período, descrição e, no cargo atual, o chip "Atual".
   - **Formação Acadêmica:** grade de `EducationCard` (1/2 colunas em `xs`/`md`).
-  - **Projetos:** grade de `ProjectCard` (1/2/3 colunas em `xs`/`md`/`lg`; o card inteiro é um botão que abre o `ProjectDialog`). O último item é o `GitHubProfileCard`: um link (`a`) para o perfil, com `target="_blank"` e `rel="noopener noreferrer"`, cujo nome acessível avisa que abre em nova aba.
+  - **Projetos:** grade de `ProjectCard` (1/2/3 colunas em `xs`/`md`/`lg`; o card inteiro é um botão que abre o `ProjectDialog`). Abaixo da grade, fora da lista de projetos e com a largura total da seção, fica o `GitHubProfileCard`: um link (`a`) para o perfil, com `target="_blank"` e `rel="noopener noreferrer"`, cujo nome acessível avisa que abre em nova aba.
 - **Rodapé** (`SiteFooter`): `© <ano> <nome>` e os links sociais só com ícones.
 
 O conteúdo tem largura máxima de 1080px; o header, de 1440px. As seções têm `scroll-margin-top` igual à altura do header, e o `html` rola com `scroll-behavior: smooth` (salto imediato com `prefers-reduced-motion`). A seção ativa vem do hook `useActiveSection` (IntersectionObserver). Há dois temas: **escuro** (padrão, `#191919`) e **claro** (`#F7F5EF`), alternados pelo visitante.

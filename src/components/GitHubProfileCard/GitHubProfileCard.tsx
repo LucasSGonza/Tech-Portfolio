@@ -25,7 +25,7 @@ const actionAreaSx: SxProps<Theme> = {
   "&.Mui-focusVisible": { outlineOffset: -2 },
 };
 
-/** Último card da grade de projetos: link para o perfil no GitHub. */
+/** Card de largura total abaixo da grade de projetos: link para o perfil no GitHub. */
 export const GitHubProfileCard: React.FC<GitHubProfileCardProps> = ({
   href,
   title,

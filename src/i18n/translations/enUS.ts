@@ -36,6 +36,7 @@ export const enUS: Translation = {
     title: "Technologies",
     intro: "Technologies I work with or have had contact with.",
     listLabel: "Technology list",
+    localizedNames: { oop: "OOP" },
   },
   projects: {
     title: "Projects",

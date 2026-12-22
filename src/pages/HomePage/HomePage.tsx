@@ -11,7 +11,7 @@ import {
   TechCard,
 } from "@/components";
 import { useLanguage } from "@/hooks";
-import { MAIN_CONTENT_ID, PROFILE, SECTION_IDS, SOCIAL_LINKS, TECHNOLOGIES } from "@/util";
+import { MAIN_CONTENT_ID, PROFILE, SECTION_IDS, SOCIAL_LINKS } from "@/util";
 import { useHomePage } from "./useHomePage";
 
 const cardGridSx: SxProps<Theme> = {
@@ -45,6 +45,7 @@ export const HomePage: React.FC = () => {
   const { t } = useLanguage();
   const {
     activeSectionId,
+    technologies,
     projects,
     selectedProject,
     isDialogOpen,
@@ -71,7 +72,7 @@ export const HomePage: React.FC = () => {
 
         <ContentSection id={SECTION_IDS.tech} title={t.tech.title} intro={t.tech.intro}>
           <Box component="ul" aria-label={t.tech.listLabel} sx={techGridSx}>
-            {TECHNOLOGIES.map((technology) => (
+            {technologies.map((technology) => (
               <Box component="li" key={technology.id}>
                 <TechCard name={technology.name} icon={technology.icon} />
               </Box>

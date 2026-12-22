@@ -1,10 +1,17 @@
 import { useEffect, useState } from "react";
-import { useActiveSection } from "@/hooks";
-import type { Project, ProjectId } from "@/types";
-import { isSectionId, PROJECTS, SECTION_ORDER } from "@/util";
+import { useActiveSection, useLanguage } from "@/hooks";
+import type { Project, ProjectId, TechnologyId } from "@/types";
+import { isSectionId, PROJECTS, SECTION_ORDER, TECHNOLOGIES } from "@/util";
 
 export const useHomePage = () => {
   const activeSectionId = useActiveSection(SECTION_ORDER);
+  const { t } = useLanguage();
+
+  const localizedNames: Partial<Record<TechnologyId, string>> = t.tech.localizedNames;
+  const technologies = TECHNOLOGIES.map((technology) => ({
+    ...technology,
+    name: localizedNames[technology.id] ?? technology.name,
+  }));
 
   // O projeto selecionado é mantido após fechar para o conteúdo não sumir
   // durante a animação de saída do diálogo.
@@ -44,6 +51,7 @@ export const useHomePage = () => {
 
   return {
     activeSectionId,
+    technologies,
     projects: PROJECTS,
     selectedProject,
     isDialogOpen,

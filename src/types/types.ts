@@ -32,7 +32,23 @@ export type TechnologyId =
   | "kotlin"
   | "swift"
   | "mui"
-  | "github";
+  | "github"
+  | "gitlab"
+  | "gitflow"
+  | "docker"
+  | "rancher"
+  | "nginx"
+  | "rest"
+  | "swagger"
+  | "postman"
+  | "sdd"
+  | "oop"
+  | "mvc"
+  | "controller-service-repository"
+  | "render-props"
+  | "compound-component"
+  | "provider"
+  | "react-hook-form";
 
 export interface Technology {
   id: TechnologyId;

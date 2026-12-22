@@ -36,6 +36,7 @@ export const esES: Translation = {
     title: "Tecnologías",
     intro: "Tecnologías con las que trabajo o he tenido contacto.",
     listLabel: "Lista de tecnologías",
+    localizedNames: { oop: "POO" },
   },
   projects: {
     title: "Proyectos",

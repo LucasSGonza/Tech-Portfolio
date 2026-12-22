@@ -1,4 +1,4 @@
-import type { ProjectId, SocialLinkId } from "@/types";
+import type { ProjectId, SocialLinkId, TechnologyId } from "@/types";
 
 export const ptBR = {
   meta: {
@@ -36,6 +36,8 @@ export const ptBR = {
     title: "Tecnologias",
     intro: "Tecnologias com que trabalho ou já tive contato.",
     listLabel: "Lista de tecnologias",
+    // Só entram aqui os nomes que mudam conforme o idioma; os demais vêm de `src/util/`.
+    localizedNames: { oop: "POO" } satisfies Partial<Record<TechnologyId, string>>,
   },
   projects: {
     title: "Projetos",

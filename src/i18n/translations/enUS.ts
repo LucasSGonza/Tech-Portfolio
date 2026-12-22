@@ -80,6 +80,15 @@ export const enUS: Translation = {
       },
     },
   },
+  education: {
+    title: "Education",
+    intro: "My educational background.",
+    listLabel: "Education list",
+    courses: {
+      "unisul-information-systems": "Bachelor's Degree in Information Systems",
+      "senai-back-end-programmer": "Industrial Apprenticeship – Back-end Programmer",
+    },
+  },
   projects: {
     title: "Projects",
     intro: "My main projects on GitHub. Select a project to see its details.",

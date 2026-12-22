@@ -80,6 +80,15 @@ export const esES: Translation = {
       },
     },
   },
+  education: {
+    title: "Formación académica",
+    intro: "Mi trayectoria de estudios.",
+    listLabel: "Lista de formaciones académicas",
+    courses: {
+      "unisul-information-systems": "Grado en Sistemas de Información",
+      "senai-back-end-programmer": "Aprendizaje Industrial – Programador Back-end",
+    },
+  },
   projects: {
     title: "Proyectos",
     intro: "Mis principales proyectos en GitHub. Selecciona un proyecto para ver los detalles.",

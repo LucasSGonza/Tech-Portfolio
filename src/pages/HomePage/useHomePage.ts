@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useActiveSection, useLanguage } from "@/hooks";
 import type {
+  EducationItem,
   ExperienceTimelineCompany,
   Project,
   ProjectId,
   TechnologyId,
 } from "@/types";
-import { COMPANIES, isSectionId, PROJECTS, SECTION_ORDER, TECHNOLOGIES } from "@/util";
+import { COMPANIES, EDUCATION, isSectionId, PROJECTS, SECTION_ORDER, TECHNOLOGIES } from "@/util";
 import { usePeriodFormatter } from "./usePeriodFormatter";
 
 export const useHomePage = () => {
@@ -30,6 +31,13 @@ export const useHomePage = () => {
       period: formatPeriod(role.period),
       isCurrent: role.period.end === null,
     })),
+  }));
+
+  const educationItems: EducationItem[] = EDUCATION.map((education) => ({
+    id: education.id,
+    institution: education.institution,
+    course: t.education.courses[education.id],
+    period: formatPeriod(education.period),
   }));
 
   // O projeto selecionado é mantido após fechar para o conteúdo não sumir
@@ -72,6 +80,7 @@ export const useHomePage = () => {
     activeSectionId,
     technologies,
     experienceCompanies,
+    educationItems,
     projects: PROJECTS,
     selectedProject,
     isDialogOpen,

@@ -3,6 +3,7 @@ import type { SxProps, Theme } from "@mui/material";
 import {
   AboutCard,
   ContentSection,
+  EducationCard,
   ExperienceTimeline,
   GitHubProfileCard,
   HeroSection,
@@ -35,6 +36,14 @@ const techGridSx: SxProps<Theme> = {
   },
 };
 
+const educationGridSx: SxProps<Theme> = {
+  ...cardGridSx,
+  gridTemplateColumns: {
+    xs: "minmax(0, 1fr)",
+    md: "repeat(2, minmax(0, 1fr))",
+  },
+};
+
 const projectGridSx: SxProps<Theme> = {
   ...cardGridSx,
   gridTemplateColumns: {
@@ -50,6 +59,7 @@ export const HomePage: React.FC = () => {
     activeSectionId,
     technologies,
     experienceCompanies,
+    educationItems,
     projects,
     selectedProject,
     isDialogOpen,
@@ -98,6 +108,26 @@ export const HomePage: React.FC = () => {
             listLabel={t.experience.listLabel}
             currentLabel={t.experience.currentChip}
           />
+        </ContentSection>
+
+        <ContentSection
+          id={SECTION_IDS.education}
+          title={t.education.title}
+          intro={t.education.intro}
+        >
+          {educationItems.length > 0 && (
+            <Box component="ul" aria-label={t.education.listLabel} sx={educationGridSx}>
+              {educationItems.map((item) => (
+                <Box component="li" key={item.id}>
+                  <EducationCard
+                    institution={item.institution}
+                    course={item.course}
+                    period={item.period}
+                  />
+                </Box>
+              ))}
+            </Box>
+          )}
         </ContentSection>
 
         <ContentSection id={SECTION_IDS.projects} title={t.projects.title} intro={t.projects.intro}>

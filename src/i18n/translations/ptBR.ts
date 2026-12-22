@@ -1,5 +1,6 @@
 import type {
   CompanyId,
+  EducationId,
   ProjectId,
   RoleId,
   SocialLinkId,
@@ -86,6 +87,15 @@ export const ptBR = {
           "Como Jovem Aprendiz, trabalhei no setor de desenvolvimento de aplicativos de segurança eletrônica (foco em CFTV e Alarmes) da Intelbras, na equipe Squad Apps onde tive a oportunidade de ter contato com desenvolvimento mobile para iOS, utilizando a linguagem Swift, e para Android, utilizando a linguagem Kotlin. Além do aprendizado das linguagens em si, os principais tópicos de estudo foram: Arquiteturas MVC e MVVM, Controle de versão de código com Git e GitHub, Organização e gestão de atividades com base no Scrum, utilizando a plataforma Jira.",
       },
     } satisfies Record<RoleId, { title: string; employmentType: string; description: string }>,
+  },
+  education: {
+    title: "Formação Acadêmica",
+    intro: "Minha trajetória de estudos.",
+    listLabel: "Lista de formações acadêmicas",
+    courses: {
+      "unisul-information-systems": "Bacharelado em Sistemas de Informação",
+      "senai-back-end-programmer": "Aprendizagem Industrial Programador Back-end",
+    } satisfies Record<EducationId, string>,
   },
   projects: {
     title: "Projetos",

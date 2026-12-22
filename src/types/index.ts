@@ -1,6 +1,9 @@
 export type {
   Company,
   CompanyId,
+  Education,
+  EducationId,
+  EducationItem,
   ExperienceTimelineCompany,
   ExperienceTimelineRole,
   Language,

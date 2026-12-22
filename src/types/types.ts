@@ -110,9 +110,19 @@ export interface ExperienceTimelineCompany {
   roles: ExperienceTimelineRole[];
 }
 
+/** Formação pronta para exibição. */
+export interface EducationItem {
+  id: string;
+  institution: string;
+  course: string;
+  period: string;
+}
+
 export type CompanyId = "softplan" | "intelbras";
 
 export type RoleId = "softplan-full-stack" | "softplan-intern" | "intelbras-apprentice";
+
+export type EducationId = "unisul-information-systems" | "senai-back-end-programmer";
 
 export interface Role {
   id: RoleId;
@@ -123,4 +133,10 @@ export interface Company {
   id: CompanyId;
   name: string;
   roles: Role[];
+}
+
+export interface Education {
+  id: EducationId;
+  institution: string;
+  period: Period;
 }

@@ -9,8 +9,6 @@ export const enUS: Translation = {
     home: "Home",
     tech: "Technologies",
     projects: "Projects",
-    expand: "Expand menu",
-    collapse: "Collapse menu",
     skipToContent: "Skip to content",
     openMenu: "Open navigation menu",
     closeMenu: "Close navigation menu",
@@ -36,18 +34,18 @@ export const enUS: Translation = {
   },
   tech: {
     title: "Technologies",
-    intro: "Technologies I work with or have had contact with. Hover or use Tab to see each name.",
+    intro: "Technologies I work with or have had contact with.",
     listLabel: "Technology list",
   },
   projects: {
     title: "Projects",
-    intro: "My projects on GitHub. Select an item to open the book with the details.",
+    intro: "My projects on GitHub. Select a project to see the details.",
     listLabel: "Project list",
     summaryLabel: "Summary",
     technologiesLabel: "Technologies used",
     repository: "View on GitHub",
     demo: "View live demo",
-    close: "Close book",
+    close: "Close",
     openDetails: "View project details",
     summaries: {
       "stock-manager":
@@ -57,7 +55,7 @@ export const enUS: Translation = {
       "the-impostor-game":
         "Front-end to play “The Impostor” in a dynamic and customizable way, right in the browser.",
       "tech-portfolio":
-        "This portfolio: an SPA that presents my background, technologies and projects, with a pixel-art-inspired look.",
+        "This portfolio: an SPA that presents my background, technologies and projects on a single page with dark and light themes.",
       "bot-of-legends": "Chatbot developed in Python with AIML.",
       "api-pokemon":
         "Project developed during the API Development classes of the Back-End Programmer industrial apprenticeship course at SENAI São José.",

@@ -45,8 +45,7 @@ export type TechnologyId =
   | "oop"
   | "mvc"
   | "controller-service-repository"
-  | "render-props"
-  | "compound-component"
+  | "composition"
   | "provider"
   | "react-hook-form";
 

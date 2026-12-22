@@ -17,7 +17,6 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 import HexagonIcon from "@mui/icons-material/Hexagon";
 import HtmlIcon from "@mui/icons-material/Html";
 import HubIcon from "@mui/icons-material/Hub";
-import InputIcon from "@mui/icons-material/Input";
 import IntegrationInstructionsIcon from "@mui/icons-material/IntegrationInstructions";
 import JavascriptIcon from "@mui/icons-material/Javascript";
 import LayersIcon from "@mui/icons-material/Layers";
@@ -63,8 +62,7 @@ export const TECHNOLOGY_BY_ID: Record<TechnologyId, Technology> = {
   oop: { id: "oop", name: "POO", icon: CategoryIcon },
   mvc: { id: "mvc", name: "MVC (Model-View-Controller)", icon: ViewQuiltIcon },
   "controller-service-repository": { id: "controller-service-repository", name: "Controller–Service–Repository", icon: LayersIcon },
-  "render-props": { id: "render-props", name: "Render Props Pattern", icon: InputIcon },
-  "compound-component": { id: "compound-component", name: "Compound Component Pattern", icon: ViewModuleIcon },
+  composition: { id: "composition", name: "Composition Pattern", icon: ViewModuleIcon },
   provider: { id: "provider", name: "Provider Pattern", icon: HubIcon },
   "react-hook-form": { id: "react-hook-form", name: "React Hook Form", icon: AssignmentIcon },
 };

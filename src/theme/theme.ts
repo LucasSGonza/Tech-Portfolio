@@ -1,127 +1,148 @@
-import { createTheme, responsiveFontSizes } from "@mui/material/styles";
+import { createTheme } from "@mui/material/styles";
 import type { PaletteOptions, Theme } from "@mui/material/styles";
 import type { ThemeMode } from "@/types";
 
-/** Cores do aparelho "Pokédex" que envolve a interface. */
-interface PokedexPalette {
-  /** Corpo do aparelho. */
-  body: string;
-  /** Borda externa do aparelho e contorno das peças decorativas. */
-  edge: string;
-  /** Fundo da tela (área das rotas). */
-  screen: string;
-  /** Moldura da tela. */
-  bezel: string;
-  /** Lente redonda da faixa superior. */
-  lens: string;
-  /** Texto sobre o corpo do aparelho. */
-  bodyText: string;
-  /** Luzes decorativas da faixa superior. */
-  lights: [string, string, string];
+/** Bordas: a principal tem 3:1 para controles; a sutil é decorativa (cards, header). */
+interface BorderPalette {
+  main: string;
+  muted: string;
+}
+
+/** Botão sólido: o acento claro do modo escuro não dá contraste com texto branco. */
+interface SolidButtonPalette {
+  main: string;
+  hover: string;
+  contrastText: string;
+}
+
+/** Medidas fixas do layout de página única. */
+interface LayoutTokens {
+  /** Altura do header fixo; também é o `scroll-margin-top` das seções. */
+  headerHeight: number;
+  headerMaxWidth: number;
+  contentMaxWidth: number;
+  sectionHeaderMaxWidth: number;
 }
 
 declare module "@mui/material/styles" {
   interface Palette {
-    pokedex: PokedexPalette;
+    border: BorderPalette;
+    solidButton: SolidButtonPalette;
   }
 
   interface PaletteOptions {
-    pokedex?: PokedexPalette;
+    border?: BorderPalette;
+    solidButton?: SolidButtonPalette;
+  }
+
+  interface TypeBackground {
+    /** Superfícies acima do conteúdo: menus e diálogo. */
+    elevated: string;
+  }
+
+  interface Theme {
+    layout: LayoutTokens;
+  }
+
+  interface ThemeOptions {
+    layout?: LayoutTokens;
+  }
+
+  interface TypographyVariants {
+    mono: React.CSSProperties;
+  }
+
+  interface TypographyVariantsOptions {
+    mono?: React.CSSProperties;
   }
 }
 
-const FONT_FAMILY = '"JetBrains Mono", Consolas, Menlo, monospace';
-const BOLD = 700;
+declare module "@mui/material/Typography" {
+  interface TypographyPropsVariantOverrides {
+    mono: true;
+  }
+}
 
-const LIGHTS: PokedexPalette["lights"] = ["#FF5A5A", "#FFD23F", "#5BD16A"];
+const SANS_FONT_FAMILY = '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+const MONO_FONT_FAMILY = '"JetBrains Mono", Consolas, Menlo, monospace';
 
+const CONTROL_RADIUS = 6;
+const CARD_RADIUS = 10;
+const DIALOG_RADIUS = 15;
+
+const LAYOUT: LayoutTokens = {
+  headerHeight: 64,
+  headerMaxWidth: 1440,
+  contentMaxWidth: 1080,
+  sectionHeaderMaxWidth: 680,
+};
+
+// Contrastes WCAG 2.1 calculados para cada par (ver "Cores" no web-interface-guide.md).
 const PALETTES: Record<ThemeMode, PaletteOptions> = {
   dark: {
     mode: "dark",
-    primary: { main: "#6FB1FF" },
-    secondary: { main: "#4570B8" },
-    background: { default: "#060A18", paper: "#0F1B36" },
-    text: { primary: "#E8F0FF", secondary: "#A8B8D8" },
-    divider: "#4570B8",
-    pokedex: {
-      body: "#1D3F78",
-      edge: "#0C1E40",
-      screen: "#0B1428",
-      bezel: "#060D1D",
-      lens: "#7FD4FF",
-      bodyText: "#E8F0FF",
-      lights: LIGHTS,
-    },
+    primary: { main: "#7CB7FF", dark: "#2F6FD1" },
+    background: { default: "#191919", paper: "#222222", elevated: "#2B2B2B" },
+    text: { primary: "#EDEDED", secondary: "#B4B4B4" },
+    divider: "#737373",
+    border: { main: "#737373", muted: "rgba(255, 255, 255, 0.10)" },
+    solidButton: { main: "#2F6FD1", hover: "#285FB3", contrastText: "#FFFFFF" },
   },
   light: {
     mode: "light",
-    primary: { main: "#A3131F" },
-    secondary: { main: "#6E1A1A" },
-    background: { default: "#F3E7CF", paper: "#FBF4E4" },
-    text: { primary: "#2B2B2B", secondary: "#5A4A42" },
-    divider: "#6E1A1A",
-    pokedex: {
-      body: "#C62828",
-      edge: "#7F1414",
-      screen: "#FBF4E4",
-      bezel: "#3A2A26",
-      lens: "#7FD4FF",
-      bodyText: "#FFF8EE",
-      lights: LIGHTS,
-    },
+    primary: { main: "#1D5FBF" },
+    background: { default: "#F7F5EF", paper: "#FFFFFF", elevated: "#EDEAE1" },
+    text: { primary: "#191919", secondary: "#55524B" },
+    divider: "#86827A",
+    border: { main: "#86827A", muted: "rgba(25, 25, 25, 0.12)" },
+    solidButton: { main: "#1D5FBF", hover: "#174C99", contrastText: "#FFFFFF" },
   },
 };
 
-const STAR_COLORS = { dim: "#3A5687", bright: "#C9DAFF" };
-
-/**
- * Estrelas em pixel do céu noturno (modo escuro), como SVG embutido.
- * Duas camadas com tamanhos de ladrilho diferentes evitam um padrão repetitivo.
- */
-const createStarLayer = (tileSize: number, dimStars: string, brightStars: string) => {
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tileSize} ${tileSize}" shape-rendering="crispEdges">` +
-    `<path fill="${STAR_COLORS.dim}" d="${dimStars}"/>` +
-    `<path fill="${STAR_COLORS.bright}" d="${brightStars}"/></svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-};
-
-const STAR_FIELD = [
-  createStarLayer(
-    96,
-    "M7 11h1v1h-1zM31 4h1v1h-1zM58 19h1v1h-1zM83 9h1v1h-1zM15 47h1v1h-1zM44 62h1v1h-1zM71 41h1v1h-1zM90 70h1v1h-1zM26 85h1v1h-1zM62 90h1v1h-1z",
-    "M48 30h1v1h-1zM78 82h1v1h-1z"
-  ),
-  createStarLayer(
-    150,
-    "M19 128h1v1h-1zM102 117h1v1h-1zM131 22h1v1h-1zM66 140h1v1h-1z",
-    "M40 66h1v1h-1zM39 67h3v1h-3zM40 68h1v1h-1zM118 74h1v1h-1zM117 75h3v1h-3zM118 76h1v1h-1z"
-  ),
-].join(", ");
-
-export const createAppTheme = (mode: ThemeMode): Theme => {
-  const theme = createTheme({
+export const createAppTheme = (mode: ThemeMode): Theme =>
+  createTheme({
+    // Expõe os tokens como `--mui-palette-*` para o CSS global (`src/css/index.css`).
+    cssVariables: true,
     palette: PALETTES[mode],
-    shape: { borderRadius: 0 },
+    layout: LAYOUT,
+    shape: { borderRadius: CONTROL_RADIUS },
     typography: {
-      fontFamily: FONT_FAMILY,
-      h1: { fontWeight: BOLD, fontSize: "2.25rem", lineHeight: 1.15 },
-      h2: { fontWeight: BOLD, fontSize: "1.75rem", lineHeight: 1.2 },
-      h3: { fontWeight: BOLD, fontSize: "1.25rem", lineHeight: 1.25 },
-      h4: { fontWeight: BOLD },
-      h5: { fontWeight: BOLD },
-      h6: { fontWeight: BOLD },
-      button: { fontWeight: BOLD, textTransform: "none", fontSize: "1rem" },
+      fontFamily: SANS_FONT_FAMILY,
+      h1: {
+        fontSize: "clamp(2.4rem, 6vw, 4.25rem)",
+        fontWeight: 800,
+        lineHeight: 1.05,
+        letterSpacing: "-0.035em",
+      },
+      h2: {
+        fontSize: "clamp(1.9rem, 4vw, 2.75rem)",
+        fontWeight: 800,
+        lineHeight: 1.1,
+        letterSpacing: "-0.03em",
+      },
+      h3: { fontSize: "1.125rem", fontWeight: 600, lineHeight: 1.35 },
+      h4: { fontWeight: 600 },
+      h5: { fontWeight: 600 },
+      h6: { fontWeight: 600 },
+      subtitle1: { fontSize: "1.125rem", lineHeight: 1.6 },
+      button: { fontWeight: 600, textTransform: "none" },
+      overline: {
+        fontFamily: MONO_FONT_FAMILY,
+        fontSize: "0.75rem",
+        fontWeight: 600,
+        letterSpacing: "0.12em",
+        lineHeight: 1.5,
+      },
+      mono: { fontFamily: MONO_FONT_FAMILY, fontSize: "0.875rem", fontWeight: 600 },
     },
     components: {
       MuiCssBaseline: {
-        styleOverrides: {
-          // Céu estrelado só no modo escuro; no claro o fundo é creme liso.
-          // Cada ladrilho é desenhado no dobro do tamanho: cada estrela vira um "pixel" de 2px.
-          body:
-            mode === "dark"
-              ? { backgroundImage: STAR_FIELD, backgroundSize: "192px 192px, 300px 300px" }
-              : {},
+        styleOverrides: (theme) => ({
+          html: { scrollBehavior: "smooth" },
+          ":focus-visible": {
+            outline: `2px solid ${theme.palette.primary.main}`,
+            outlineOffset: 2,
+          },
           // Vale para todas as transições e animações, inclusive as do MUI (diálogo, menu, tooltip).
           "@media (prefers-reduced-motion: reduce)": {
             "*, *::before, *::after": {
@@ -131,6 +152,78 @@ export const createAppTheme = (mode: ThemeMode): Theme => {
               scrollBehavior: "auto !important",
             },
           },
+        }),
+      },
+      MuiButtonBase: {
+        styleOverrides: {
+          // O ButtonBase zera o `outline`; o anel de foco precisa vencer essa regra.
+          root: ({ theme }) => ({
+            "&.Mui-focusVisible": {
+              outline: `2px solid ${theme.palette.primary.main}`,
+              outlineOffset: 2,
+            },
+          }),
+        },
+      },
+      MuiButton: {
+        defaultProps: { disableElevation: true },
+        styleOverrides: {
+          root: { minHeight: 44, paddingInline: 18 },
+          containedPrimary: ({ theme }) => ({
+            backgroundColor: theme.palette.solidButton.main,
+            color: theme.palette.solidButton.contrastText,
+            "&:hover": { backgroundColor: theme.palette.solidButton.hover },
+          }),
+          outlined: ({ theme }) => ({
+            borderColor: theme.palette.border.main,
+            color: theme.palette.text.primary,
+            "&:hover": {
+              borderColor: theme.palette.primary.main,
+              backgroundColor: theme.palette.action.hover,
+            },
+          }),
+        },
+      },
+      MuiCard: {
+        defaultProps: { variant: "outlined" },
+        styleOverrides: {
+          root: ({ theme }) => ({
+            height: "100%",
+            borderRadius: CARD_RADIUS,
+            borderColor: theme.palette.border.muted,
+            backgroundColor: theme.palette.background.paper,
+            transition: theme.transitions.create("border-color", { duration: 150 }),
+            "&:hover": { borderColor: theme.palette.primary.main },
+          }),
+        },
+      },
+      MuiChip: {
+        styleOverrides: {
+          root: ({ theme }) => ({
+            borderRadius: CONTROL_RADIUS,
+            fontFamily: MONO_FONT_FAMILY,
+            fontSize: theme.typography.pxToRem(12),
+            color: theme.palette.text.secondary,
+          }),
+          outlined: ({ theme }) => ({ borderColor: theme.palette.border.muted }),
+        },
+      },
+      MuiDialog: {
+        styleOverrides: {
+          paper: ({ theme }) => ({
+            borderRadius: DIALOG_RADIUS,
+            backgroundColor: theme.palette.background.elevated,
+            border: `1px solid ${theme.palette.border.muted}`,
+          }),
+        },
+      },
+      MuiMenu: {
+        styleOverrides: {
+          paper: ({ theme }) => ({
+            borderRadius: CARD_RADIUS,
+            backgroundColor: theme.palette.background.elevated,
+            border: `1px solid ${theme.palette.border.muted}`,
+          }),
         },
       },
       MuiPaper: {
@@ -141,17 +234,12 @@ export const createAppTheme = (mode: ThemeMode): Theme => {
         styleOverrides: {
           tooltip: ({ theme }) => ({
             backgroundColor: theme.palette.text.primary,
-            color: theme.palette.background.paper,
-            fontSize: theme.typography.pxToRem(16),
-            fontWeight: BOLD,
+            color: theme.palette.background.default,
+            fontSize: theme.typography.pxToRem(13),
+            fontWeight: 600,
           }),
-          arrow: ({ theme }) => ({
-            color: theme.palette.text.primary,
-          }),
+          arrow: ({ theme }) => ({ color: theme.palette.text.primary }),
         },
       },
     },
   });
-
-  return responsiveFontSizes(theme);
-};

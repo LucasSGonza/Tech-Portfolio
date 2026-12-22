@@ -11,7 +11,7 @@ export const ThemeModeToggle: React.FC = () => {
 
   return (
     <Tooltip title={label} arrow>
-      <IconButton color="primary" aria-label={label} onClick={toggleMode} sx={{ p: 1.5 }}>
+      <IconButton color="inherit" aria-label={label} onClick={toggleMode}>
         <Icon>{isDarkMode ? "light_mode" : "dark_mode"}</Icon>
       </IconButton>
     </Tooltip>

@@ -11,6 +11,9 @@ export const enUS: Translation = {
     projects: "Projects",
     expand: "Expand menu",
     collapse: "Collapse menu",
+    skipToContent: "Skip to content",
+    openMenu: "Open navigation menu",
+    closeMenu: "Close navigation menu",
   },
   language: {
     change: "Change language",
@@ -19,8 +22,8 @@ export const enUS: Translation = {
     enableLight: "Switch to light mode",
     enableDark: "Switch to dark mode",
   },
-  device: {
-    title: "Lucas's Tech Portfolio"
+  header: {
+    title: "Lucas's Tech Portfolio",
   },
   home: {
     minifigureAlt: "Lucas's LEGO-style minifigure in pixel art",
@@ -46,6 +49,7 @@ export const enUS: Translation = {
     repository: "View on GitHub",
     demo: "View live demo",
     close: "Close book",
+    openDetails: "View project details",
     summaries: {
       "stock-manager":
         "Web application to manage a store's product inventory in a practical way, focused on usability, which also tracks the store's cash flow.",

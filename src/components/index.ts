@@ -1,9 +1,11 @@
-export { AppSidebar } from "./AppSidebar";
-export { DeviceFrame } from "./DeviceFrame";
-export { DeviceHeader } from "./DeviceHeader";
+export { ContentSection } from "./ContentSection";
+export { HeroSection } from "./HeroSection";
 export { LanguageSwitcher } from "./LanguageSwitcher";
-export { PageSection } from "./PageSection";
 export { PixelIcon } from "./PixelIcon";
-export { PixelIconList } from "./PixelIconList";
-export { ProjectBookDialog } from "./ProjectBookDialog";
+export { ProjectCard } from "./ProjectCard";
+export { ProjectDialog } from "./ProjectDialog";
+export { SiteFooter } from "./SiteFooter";
+export { SiteHeader } from "./SiteHeader";
+export { SocialLinks } from "./SocialLinks";
+export { TechCard } from "./TechCard";
 export { ThemeModeToggle } from "./ThemeModeToggle";

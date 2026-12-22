@@ -11,6 +11,9 @@ export const esES: Translation = {
     projects: "Proyectos",
     expand: "Expandir menú",
     collapse: "Contraer menú",
+    skipToContent: "Saltar al contenido",
+    openMenu: "Abrir menú de navegación",
+    closeMenu: "Cerrar menú de navegación",
   },
   language: {
     change: "Cambiar idioma",
@@ -19,8 +22,8 @@ export const esES: Translation = {
     enableLight: "Activar modo claro",
     enableDark: "Activar modo oscuro",
   },
-  device: {
-    title: "Portafolio técnico de Lucas"
+  header: {
+    title: "Portafolio técnico de Lucas",
   },
   home: {
     minifigureAlt: "Muñeco estilo LEGO de Lucas en pixel art",
@@ -46,6 +49,7 @@ export const esES: Translation = {
     repository: "Ver en GitHub",
     demo: "Ver demostración",
     close: "Cerrar libro",
+    openDetails: "Ver detalles del proyecto",
     summaries: {
       "stock-manager":
         "Aplicación web para gestionar el inventario de productos de una tienda de forma práctica, centrada en la usabilidad, que también permite controlar el flujo de caja.",

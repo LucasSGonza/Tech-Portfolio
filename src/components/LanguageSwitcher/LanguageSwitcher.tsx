@@ -32,13 +32,14 @@ export const LanguageSwitcher: React.FC = () => {
     <>
       <Tooltip title={t.language.change} arrow>
         <IconButton
+          color="inherit"
           aria-label={`${t.language.change}: ${currentOption.label}`}
           aria-haspopup="menu"
           aria-controls={isMenuOpen ? MENU_ID : undefined}
           aria-expanded={isMenuOpen}
           onClick={handleOpenMenu}
         >
-          <PixelIcon src={currentOption.flag} alt="" size={32} />
+          <PixelIcon src={currentOption.flag} alt="" size={24} />
         </IconButton>
       </Tooltip>
 

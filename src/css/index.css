@@ -1,6 +1,16 @@
 /* NOTE: Caso necessário adicionar qualquer estilização extra, colocar aqui */
+/* As cores vêm do tema do MUI (`cssVariables: true`), expostas como `--mui-palette-*`. */
+html {
+  background-color: var(--mui-palette-background-default);
+  scrollbar-color: var(--mui-palette-border-main) var(--mui-palette-background-default);
+}
+
 body {
   margin: 0;
   padding: 0;
   height: 100%;
+}
+
+::selection {
+  background-color: rgba(var(--mui-palette-primary-mainChannel) / 0.3);
 }

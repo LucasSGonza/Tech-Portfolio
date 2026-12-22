@@ -11,6 +11,9 @@ export const ptBR = {
     projects: "Projetos",
     expand: "Expandir menu",
     collapse: "Recolher menu",
+    skipToContent: "Pular para o conteúdo",
+    openMenu: "Abrir menu de navegação",
+    closeMenu: "Fechar menu de navegação",
   },
   language: {
     change: "Alterar idioma",
@@ -19,8 +22,8 @@ export const ptBR = {
     enableLight: "Ativar modo claro",
     enableDark: "Ativar modo escuro",
   },
-  device: {
-    title: "Portfólio técnico do Lucas"
+  header: {
+    title: "Portfólio técnico do Lucas",
   },
   home: {
     minifigureAlt: "Boneco estilo LEGO do Lucas em pixel art",
@@ -46,6 +49,7 @@ export const ptBR = {
     repository: "Ver no GitHub",
     demo: "Ver demonstração",
     close: "Fechar livro",
+    openDetails: "Ver detalhes do projeto",
     summaries: {
       "stock-manager":
         "Aplicação web para gerenciar o estoque de produtos de uma loja de forma prática, com foco em usabilidade, e também acompanhar o fluxo de caixa.",

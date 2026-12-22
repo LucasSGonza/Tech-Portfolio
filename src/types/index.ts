@@ -3,6 +3,7 @@ export type {
   LanguageOption,
   Project,
   ProjectId,
+  SectionId,
   SocialLink,
   SocialLinkId,
   Technology,

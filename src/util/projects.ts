@@ -1,12 +1,13 @@
 import ApiIcon from "@mui/icons-material/Api";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
 import ContactsIcon from "@mui/icons-material/Contacts";
-import DnsIcon from "@mui/icons-material/Dns";
 import Inventory2Icon from "@mui/icons-material/Inventory2";
 import MasksIcon from "@mui/icons-material/Masks";
 import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
+import ScienceIcon from "@mui/icons-material/Science";
 import ShieldIcon from "@mui/icons-material/Shield";
 import SmartToyIcon from "@mui/icons-material/SmartToy";
+import SportsSoccerIcon from "@mui/icons-material/SportsSoccer";
 import WebAssetIcon from "@mui/icons-material/WebAsset";
 import type { Project } from "@/types";
 import { PROFILE } from "./profile";
@@ -14,24 +15,39 @@ import { TECHNOLOGY_BY_ID } from "./technologies";
 
 const GITHUB_PROFILE_URL = PROFILE.githubUrl;
 const GITHUB_PAGES_URL = "https://lucassgonza.github.io";
+const GITHUB_URL = "https://github.com";
 
-const { css, html, java, javascript, kotlin, mui, python, react, spring, swift, typescript, vite } =
-  TECHNOLOGY_BY_ID;
+const {
+  css,
+  html,
+  java,
+  javascript,
+  kotlin,
+  mui,
+  python,
+  react,
+  spring,
+  sql,
+  swift,
+  typescript,
+  vite,
+} = TECHNOLOGY_BY_ID;
 
 export const PROJECTS: Project[] = [
+  // Front-end e back-end ficam em uma organização do GitHub: um card só, apontando para ela.
   {
     id: "stock-manager",
     name: "Stock Manager",
     icon: Inventory2Icon,
-    repositoryUrl: `${GITHUB_PROFILE_URL}/Stock-Manager`,
-    technologies: [typescript, react, vite, mui],
+    repositoryUrl: `${GITHUB_URL}/Dress-Code-Stock-Manager`,
+    technologies: [typescript, react, vite, mui, java, spring, sql],
   },
   {
-    id: "stock-manager-backend",
-    name: "Stock Manager Backend",
-    icon: DnsIcon,
-    repositoryUrl: `${GITHUB_PROFILE_URL}/Stock-Manager-Backend`,
-    technologies: [java, spring],
+    id: "footdle",
+    name: "Footdle",
+    icon: SportsSoccerIcon,
+    repositoryUrl: `${GITHUB_URL}/Footdle-Football-Guesser`,
+    technologies: [typescript, react, vite, mui, sql],
   },
   {
     id: "the-impostor-game",
@@ -46,6 +62,13 @@ export const PROJECTS: Project[] = [
     name: "Tech Portfolio",
     icon: WebAssetIcon,
     repositoryUrl: `${GITHUB_PROFILE_URL}/Tech-Portfolio`,
+    technologies: [typescript, react, vite, mui],
+  },
+  {
+    id: "front-end-sandbox",
+    name: "Front-End Sandbox",
+    icon: ScienceIcon,
+    repositoryUrl: `${GITHUB_PROFILE_URL}/FrontEndSandbox`,
     technologies: [typescript, react, vite, mui],
   },
   {

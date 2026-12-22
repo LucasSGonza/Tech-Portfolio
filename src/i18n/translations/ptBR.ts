@@ -9,8 +9,9 @@ export const ptBR = {
     home: "Início",
     tech: "Tecnologias",
     projects: "Projetos",
-    expand: "Expandir menu",
-    collapse: "Recolher menu",
+    skipToContent: "Pular para o conteúdo",
+    openMenu: "Abrir menu de navegação",
+    closeMenu: "Fechar menu de navegação",
   },
   language: {
     change: "Alterar idioma",
@@ -19,11 +20,10 @@ export const ptBR = {
     enableLight: "Ativar modo claro",
     enableDark: "Ativar modo escuro",
   },
-  device: {
-    title: "Portfólio técnico do Lucas"
+  header: {
+    title: "Portfólio técnico do Lucas",
   },
   home: {
-    minifigureAlt: "Boneco estilo LEGO do Lucas em pixel art",
     ageSuffix: "anos",
     socialLabel: "Redes sociais e contato",
     social: {
@@ -34,18 +34,19 @@ export const ptBR = {
   },
   tech: {
     title: "Tecnologias",
-    intro: "Tecnologias com que trabalho ou já tive contato. Passe o mouse ou navegue com Tab para ver o nome.",
+    intro: "Tecnologias com que trabalho ou já tive contato.",
     listLabel: "Lista de tecnologias",
   },
   projects: {
     title: "Projetos",
-    intro: "Meus projetos no GitHub. Selecione um item para abrir o livro com os detalhes.",
+    intro: "Meus projetos no GitHub. Selecione um projeto para ver os detalhes.",
     listLabel: "Lista de projetos",
     summaryLabel: "Resumo",
     technologiesLabel: "Tecnologias utilizadas",
     repository: "Ver no GitHub",
     demo: "Ver demonstração",
-    close: "Fechar livro",
+    close: "Fechar",
+    openDetails: "Ver detalhes do projeto",
     summaries: {
       "stock-manager":
         "Aplicação web para gerenciar o estoque de produtos de uma loja de forma prática, com foco em usabilidade, e também acompanhar o fluxo de caixa.",
@@ -54,7 +55,7 @@ export const ptBR = {
       "the-impostor-game":
         "Front-end para jogar “O Impostor” de forma dinâmica e customizada, direto no navegador.",
       "tech-portfolio":
-        "Este portfólio: uma SPA para apresentar minha trajetória, minhas tecnologias e meus projetos, com visual inspirado em pixel art.",
+        "Este portfólio: uma SPA para apresentar minha trajetória, minhas tecnologias e meus projetos, em uma página única com tema escuro e claro.",
       "bot-of-legends": "Chatbot desenvolvido em Python com AIML.",
       "api-pokemon":
         "Projeto desenvolvido nas aulas de Desenvolvimento de APIs do curso Aprendiz Industrial Programador Back-End do SENAI de São José.",

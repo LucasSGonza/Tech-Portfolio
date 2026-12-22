@@ -1,6 +1,6 @@
-import emailIcon from "@/assets/icons/social/email.svg";
-import linkedinIcon from "@/assets/icons/social/linkedin.svg";
-import githubIcon from "@/assets/icons/tech/github.svg";
+import EmailIcon from "@mui/icons-material/Email";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import type { SocialLink } from "@/types";
 
 /**
@@ -16,7 +16,7 @@ export const PROFILE = {
 } as const;
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { id: "linkedin", href: PROFILE.linkedinUrl, icon: linkedinIcon, isExternal: true },
-  { id: "github", href: PROFILE.githubUrl, icon: githubIcon, isExternal: true },
-  { id: "email", href: `mailto:${PROFILE.email}`, icon: emailIcon, isExternal: false },
+  { id: "linkedin", href: PROFILE.linkedinUrl, icon: LinkedInIcon, isExternal: true },
+  { id: "github", href: PROFILE.githubUrl, icon: GitHubIcon, isExternal: true },
+  { id: "email", href: `mailto:${PROFILE.email}`, icon: EmailIcon, isExternal: false },
 ];

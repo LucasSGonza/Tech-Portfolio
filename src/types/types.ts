@@ -1,13 +1,17 @@
+import type { SvgIconComponent } from "@mui/icons-material";
+
 export type Language = "pt-BR" | "en-US" | "es-ES";
 
 export type ThemeMode = "dark" | "light";
+
+export type SectionId = "home" | "tech" | "projects";
 
 export type SocialLinkId = "linkedin" | "github" | "email";
 
 export interface SocialLink {
   id: SocialLinkId;
   href: string;
-  icon: string;
+  icon: SvgIconComponent;
   /** Links para outros sites abrem em nova aba; o `mailto:` não. */
   isExternal: boolean;
 }
@@ -33,7 +37,7 @@ export type TechnologyId =
 export interface Technology {
   id: TechnologyId;
   name: string;
-  icon: string;
+  icon: SvgIconComponent;
 }
 
 export type ProjectId =
@@ -51,7 +55,7 @@ export type ProjectId =
 export interface Project {
   id: ProjectId;
   name: string;
-  icon: string;
+  icon: SvgIconComponent;
   repositoryUrl: string;
   demoUrl?: string;
   technologies: Technology[];
@@ -61,7 +65,4 @@ export interface LanguageOption {
   code: Language;
   /** Nome do idioma no próprio idioma (endônimo) — não é traduzido. */
   label: string;
-  flag: string;
-  /** Boneco em pixel art exibido na Home para este idioma. */
-  minifigure: string;
 }

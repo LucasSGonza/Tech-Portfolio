@@ -1,38 +1,40 @@
-import cssIcon from "@/assets/icons/tech/css.svg";
-import gitIcon from "@/assets/icons/tech/git.svg";
-import githubIcon from "@/assets/icons/tech/github.svg";
-import htmlIcon from "@/assets/icons/tech/html.svg";
-import javaIcon from "@/assets/icons/tech/java.svg";
-import javascriptIcon from "@/assets/icons/tech/javascript.svg";
-import kotlinIcon from "@/assets/icons/tech/kotlin.svg";
-import muiIcon from "@/assets/icons/tech/mui.svg";
-import nodeIcon from "@/assets/icons/tech/node.svg";
-import pythonIcon from "@/assets/icons/tech/python.svg";
-import reactIcon from "@/assets/icons/tech/react.svg";
-import springIcon from "@/assets/icons/tech/spring.svg";
-import sqlIcon from "@/assets/icons/tech/sql.svg";
-import swiftIcon from "@/assets/icons/tech/swift.svg";
-import typescriptIcon from "@/assets/icons/tech/typescript.svg";
-import viteIcon from "@/assets/icons/tech/vite.svg";
+import AndroidIcon from "@mui/icons-material/Android";
+import AppleIcon from "@mui/icons-material/Apple";
+import BoltIcon from "@mui/icons-material/Bolt";
+import CoffeeIcon from "@mui/icons-material/Coffee";
+import CommitIcon from "@mui/icons-material/Commit";
+import CssIcon from "@mui/icons-material/Css";
+import CycloneIcon from "@mui/icons-material/Cyclone";
+import EnergySavingsLeafIcon from "@mui/icons-material/EnergySavingsLeaf";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import HexagonIcon from "@mui/icons-material/Hexagon";
+import HtmlIcon from "@mui/icons-material/Html";
+import IntegrationInstructionsIcon from "@mui/icons-material/IntegrationInstructions";
+import JavascriptIcon from "@mui/icons-material/Javascript";
+import StorageIcon from "@mui/icons-material/Storage";
+import TerminalIcon from "@mui/icons-material/Terminal";
+import WidgetsIcon from "@mui/icons-material/Widgets";
 import type { Technology, TechnologyId } from "@/types";
 
+// O Material Icons não tem as marcas das tecnologias (exceto GitHub, Android e Apple):
+// os ícones são aproximações, e o nome sempre aparece ao lado.
 export const TECHNOLOGY_BY_ID: Record<TechnologyId, Technology> = {
-  java: { id: "java", name: "Java", icon: javaIcon },
-  spring: { id: "spring", name: "Spring Boot", icon: springIcon },
-  javascript: { id: "javascript", name: "JavaScript", icon: javascriptIcon },
-  typescript: { id: "typescript", name: "TypeScript", icon: typescriptIcon },
-  react: { id: "react", name: "React", icon: reactIcon },
-  node: { id: "node", name: "Node.js", icon: nodeIcon },
-  vite: { id: "vite", name: "Vite", icon: viteIcon },
-  html: { id: "html", name: "HTML", icon: htmlIcon },
-  css: { id: "css", name: "CSS", icon: cssIcon },
-  sql: { id: "sql", name: "SQL", icon: sqlIcon },
-  git: { id: "git", name: "Git", icon: gitIcon },
-  python: { id: "python", name: "Python", icon: pythonIcon },
-  kotlin: { id: "kotlin", name: "Kotlin", icon: kotlinIcon },
-  swift: { id: "swift", name: "Swift", icon: swiftIcon },
-  mui: { id: "mui", name: "Material UI", icon: muiIcon },
-  github: { id: "github", name: "GitHub", icon: githubIcon },
+  java: { id: "java", name: "Java", icon: CoffeeIcon },
+  spring: { id: "spring", name: "Spring Boot", icon: EnergySavingsLeafIcon },
+  javascript: { id: "javascript", name: "JavaScript", icon: JavascriptIcon },
+  typescript: { id: "typescript", name: "TypeScript", icon: IntegrationInstructionsIcon },
+  react: { id: "react", name: "React", icon: CycloneIcon },
+  node: { id: "node", name: "Node.js", icon: HexagonIcon },
+  vite: { id: "vite", name: "Vite", icon: BoltIcon },
+  html: { id: "html", name: "HTML", icon: HtmlIcon },
+  css: { id: "css", name: "CSS", icon: CssIcon },
+  sql: { id: "sql", name: "SQL", icon: StorageIcon },
+  git: { id: "git", name: "Git", icon: CommitIcon },
+  python: { id: "python", name: "Python", icon: TerminalIcon },
+  kotlin: { id: "kotlin", name: "Kotlin", icon: AndroidIcon },
+  swift: { id: "swift", name: "Swift", icon: AppleIcon },
+  mui: { id: "mui", name: "Material UI", icon: WidgetsIcon },
+  github: { id: "github", name: "GitHub", icon: GitHubIcon },
 };
 
 export const TECHNOLOGIES: Technology[] = Object.values(TECHNOLOGY_BY_ID);

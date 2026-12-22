@@ -2,7 +2,7 @@
 
 **Meu Portfólio técnico como Desenvolvedor de Software Full-stack!**
 
-É uma aplicação web (SPA) que expõe de forma visual as **tecnologias** que mais utilizo e tive contato em minha trajetória como desenvolvedor, juntamente dos principais projetos pessoais que desenvolvi. O visual é inspirada em um aparelho portátil estilo "Pokédex" com ícones em pixel art por todo o projeto 👾.
+É uma aplicação web (SPA) que expõe de forma visual as **tecnologias** que mais utilizo e tive contato em minha trajetória como desenvolvedor, juntamente dos principais projetos pessoais que desenvolvi. É uma página única de rolagem, no estilo de sites de documentação modernos: header fixo com links para as seções, tema escuro e claro e três idiomas (pt-BR, en-US e es-ES).
 
 🌐 **Site publicado:** <https://lucassgonza.github.io/Tech-Portfolio/>
 
@@ -16,9 +16,10 @@
 | Componentes e tema | Material UI (MUI) 7 + Emotion |
 | Rotas | React Router 7 |
 | Qualidade | ESLint 9 (flat config) com regras de hooks e `typescript-eslint` |
-| Fonte | JetBrains Mono (Google Fonts) |
+| Ícones | Material Icons (`@mui/icons-material`) |
+| Fontes | Inter e JetBrains Mono (Google Fonts) |
 
-> Não há backend, variáveis de ambiente nem chamadas de rede: todo o conteúdo é estático e vive no código. Os ícones, as bandeiras e os bonecos são SVGs em pixel art desenhados especialmente para o projeto.
+> Não há backend, variáveis de ambiente nem chamadas de rede: todo o conteúdo é estático e vive no código. Os ícones vêm do `@mui/icons-material`.
 
 ## Como rodar
 
@@ -51,20 +52,19 @@ O site é publicado no **GitHub Pages** pelo workflow [`.github/workflows/deploy
 
 - **Configuração única no GitHub:** `Settings → Pages → Build and deployment → Source: GitHub Actions`.
 - **Caminho base:** como é um site de projeto, o app é servido em `/Tech-Portfolio/` (`base` no `vite.config.ts` e `basename` do `BrowserRouter` em `src/main.tsx`).
-- **`404.html`:** o GitHub Pages não redireciona rotas para o `index.html`. O workflow copia `dist/index.html` para `dist/404.html`, e assim o React Router assume quando alguém abre ou recarrega `/Tech-Portfolio/tech` ou `/Tech-Portfolio/projects` diretamente.
+- **`404.html`:** o GitHub Pages não redireciona rotas para o `index.html`. O workflow copia `dist/index.html` para `dist/404.html`, e assim o React Router assume quando alguém abre um caminho que não é a raiz: `/Tech-Portfolio/tech` e `/Tech-Portfolio/projects` (endereços da versão antiga, com três páginas) levam às seções `#tech` e `#projects`.
 - **Tudo é público:** todo o conteúdo de `dist/` (e, portanto, de `public/`) fica acessível a qualquer pessoa. Nunca coloque `.env`, segredos ou dados privados em `public/` nem no código.
 
 ## Estrutura do projeto
 
 ```
 src/
-├── assets/        # SVGs em pixel art: ícones (menu, bandeiras, tecnologias, projetos, redes) e bonecos
-├── components/    # Componentes reutilizáveis (DeviceFrame, AppSidebar, PixelIconList, ProjectBookDialog...)
+├── components/    # Componentes reutilizáveis (SiteHeader, HeroSection, ContentSection, TechCard, ProjectCard, ProjectDialog...)
 ├── css/           # Estilos globais
-├── hooks/         # Custom hooks (useLanguage, useThemeMode)
+├── hooks/         # Custom hooks (useActiveSection, useLanguage, useThemeMode)
 ├── i18n/          # Provider de idioma e dicionários pt-BR, en-US e es-ES
-├── pages/         # Uma página por rota (HomePage, TechPage, ProjectsPage)
-├── routes/        # Definição das rotas (WebRouter)
+├── pages/         # HomePage: a página única com as seções Início, Tecnologias e Projetos
+├── routes/        # Rota única e redirecionamentos dos caminhos antigos (WebRouter)
 ├── services/      # Persistência das preferências de idioma e de tema
 ├── theme/         # Tema do MUI (escuro e claro) e provider de tema
 ├── types/         # Tipos compartilhados

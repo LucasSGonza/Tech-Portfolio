@@ -1,1 +1,0 @@
-export { PixelIconList } from "./PixelIconList";

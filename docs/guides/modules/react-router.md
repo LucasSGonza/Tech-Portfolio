@@ -52,6 +52,8 @@ export default WebRouter;
 - Adicionar uma página exige registrá-la aqui — esta é uma alteração esperada em `WebRouter.tsx`.
 - Caminhos em minúsculas e `kebab-case` (`/my-projects`); parâmetros com nomes claros (`/products/:productId`).
 - Navegação interna com `<Link>`, `<NavLink>` ou `useNavigate` — **NUNCA** `<a href>` para rotas internas nem `window.location`.
+- **Exceção — âncoras na mesma página:** os links do header (`SiteHeader`, `MobileNavMenu`) são `<a href="#tech">`, porque levam a seções da página única, não a rotas. A rolagem e o `scroll-margin-top` ficam a cargo do navegador e do CSS; a `HomePage` só rola até a âncora ao montar (links antigos e carregamento direto), validando o id com `isSectionId`.
+- **Caminhos antigos:** `/tech` e `/projects` redirecionam para `/#tech` e `/#projects` com `<Navigate replace />`; qualquer outro caminho vai para `/`.
 - Leia parâmetros com `useParams`/`useSearchParams` e **valide-os** antes de usar (são entrada de usuário — ver `security.md`).
 - Se existir página de "não encontrado", ela é a última rota (`path="*"`).
 
@@ -80,5 +82,5 @@ const ReportsPage = lazy(() =>
 
 - [ ] Rota registrada somente em `WebRouter.tsx`
 - [ ] Página importada via `@/pages`
-- [ ] Navegação interna sem `<a href>` ou `window.location`
+- [ ] Navegação interna sem `<a href>` ou `window.location` (exceto âncoras `#secao` da página única)
 - [ ] Parâmetros de rota validados

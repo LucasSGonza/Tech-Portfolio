@@ -1,4 +1,4 @@
-export { ROUTES } from "./constants";
+export { isSectionId, MAIN_CONTENT_ID, ROUTES, SECTION_IDS, SECTION_ORDER } from "./constants";
 export {
   DEFAULT_LANGUAGE,
   isLanguage,

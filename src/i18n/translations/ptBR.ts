@@ -26,7 +26,6 @@ export const ptBR = {
     title: "Portfólio técnico do Lucas",
   },
   home: {
-    minifigureAlt: "Boneco estilo LEGO do Lucas em pixel art",
     ageSuffix: "anos",
     socialLabel: "Redes sociais e contato",
     social: {

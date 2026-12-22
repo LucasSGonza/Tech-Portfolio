@@ -1,6 +1,5 @@
 import { Box, Card, CardActionArea, Chip, Typography } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import { PixelIcon } from "@/components/PixelIcon";
 import type { Project, ProjectId } from "@/types";
 
 interface ProjectCardProps {
@@ -24,6 +23,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   onSelect,
 }) => {
   const summaryId = `project-${project.id}-summary`;
+  const ProjectIcon = project.icon;
 
   return (
     <Card>
@@ -56,7 +56,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             color: "primary.main",
           }}
         >
-          <PixelIcon src={project.icon} alt="" size={28} />
+          <ProjectIcon />
         </Box>
 
         <Typography component="span" variant="h3">

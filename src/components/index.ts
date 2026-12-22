@@ -1,7 +1,6 @@
 export { ContentSection } from "./ContentSection";
 export { HeroSection } from "./HeroSection";
 export { LanguageSwitcher } from "./LanguageSwitcher";
-export { PixelIcon } from "./PixelIcon";
 export { ProjectCard } from "./ProjectCard";
 export { ProjectDialog } from "./ProjectDialog";
 export { SiteFooter } from "./SiteFooter";

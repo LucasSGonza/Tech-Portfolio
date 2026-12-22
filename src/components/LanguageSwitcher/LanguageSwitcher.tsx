@@ -1,7 +1,7 @@
-import { IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Tooltip } from "@mui/material";
+import TranslateIcon from "@mui/icons-material/Translate";
+import { IconButton, Menu, MenuItem, Tooltip } from "@mui/material";
 import { useState } from "react";
 import type { MouseEvent } from "react";
-import { PixelIcon } from "@/components/PixelIcon";
 import { useLanguage } from "@/hooks";
 import type { Language } from "@/types";
 import { LANGUAGE_OPTION_BY_CODE, LANGUAGE_OPTIONS } from "@/util";
@@ -39,7 +39,7 @@ export const LanguageSwitcher: React.FC = () => {
           aria-expanded={isMenuOpen}
           onClick={handleOpenMenu}
         >
-          <PixelIcon src={currentOption.flag} alt="" size={24} />
+          <TranslateIcon />
         </IconButton>
       </Tooltip>
 
@@ -50,11 +50,9 @@ export const LanguageSwitcher: React.FC = () => {
             lang={option.code}
             selected={option.code === language}
             onClick={() => handleSelectLanguage(option.code)}
+            sx={{ minHeight: 44 }}
           >
-            <ListItemIcon>
-              <PixelIcon src={option.flag} alt="" size={24} />
-            </ListItemIcon>
-            <ListItemText>{option.label}</ListItemText>
+            {option.label}
           </MenuItem>
         ))}
       </Menu>

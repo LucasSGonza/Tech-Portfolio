@@ -1,4 +1,6 @@
-import { Icon, IconButton, Tooltip } from "@mui/material";
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import { IconButton, Tooltip } from "@mui/material";
 import { useLanguage, useThemeMode } from "@/hooks";
 
 export const ThemeModeToggle: React.FC = () => {
@@ -12,7 +14,7 @@ export const ThemeModeToggle: React.FC = () => {
   return (
     <Tooltip title={label} arrow>
       <IconButton color="inherit" aria-label={label} onClick={toggleMode}>
-        <Icon>{isDarkMode ? "light_mode" : "dark_mode"}</Icon>
+        {isDarkMode ? <LightModeIcon /> : <DarkModeIcon />}
       </IconButton>
     </Tooltip>
   );

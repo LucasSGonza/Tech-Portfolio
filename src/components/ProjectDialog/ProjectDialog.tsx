@@ -6,11 +6,10 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  Icon,
   IconButton,
   Typography,
 } from "@mui/material";
-import { PixelIcon } from "@/components/PixelIcon";
+import CloseIcon from "@mui/icons-material/Close";
 import { useLanguage } from "@/hooks";
 import type { Project } from "@/types";
 
@@ -28,15 +27,17 @@ export const ProjectDialog: React.FC<ProjectDialogProps> = ({ project, isOpen, o
 
   if (!project) return null;
 
+  const ProjectIcon = project.icon;
+
   return (
     <Dialog open={isOpen} onClose={onClose} fullWidth maxWidth="sm" aria-labelledby={TITLE_ID}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, pl: 3, pr: 1.5, pt: 2 }}>
-        <PixelIcon src={project.icon} alt="" size={32} />
+        <ProjectIcon sx={{ color: "primary.main" }} />
         <DialogTitle id={TITLE_ID} sx={{ flex: 1, minWidth: 0, p: 0, overflowWrap: "anywhere" }}>
           {project.name}
         </DialogTitle>
         <IconButton aria-label={t.projects.close} onClick={onClose}>
-          <Icon>close</Icon>
+          <CloseIcon />
         </IconButton>
       </Box>
 

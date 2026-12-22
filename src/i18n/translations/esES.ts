@@ -26,7 +26,6 @@ export const esES: Translation = {
     title: "Portafolio técnico de Lucas",
   },
   home: {
-    minifigureAlt: "Muñeco estilo LEGO de Lucas en pixel art",
     ageSuffix: "años",
     socialLabel: "Redes sociales y contacto",
     social: {

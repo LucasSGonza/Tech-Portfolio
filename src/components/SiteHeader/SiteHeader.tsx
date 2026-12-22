@@ -1,4 +1,19 @@
-import { Box, Icon, IconButton, Link, Menu, MenuItem, useScrollTrigger } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import ComputerIcon from "@mui/icons-material/Computer";
+import HomeIcon from "@mui/icons-material/Home";
+import MenuIcon from "@mui/icons-material/Menu";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
+import type { SvgIconComponent } from "@mui/icons-material";
+import {
+  Box,
+  IconButton,
+  Link,
+  ListItemIcon,
+  ListItemText,
+  Menu,
+  MenuItem,
+  useScrollTrigger,
+} from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { useState } from "react";
@@ -15,6 +30,12 @@ interface SiteHeaderProps {
 
 const MOBILE_MENU_ID = "site-navigation-menu";
 const HEADER_BLUR = "blur(12px)";
+
+const SECTION_ICONS: Record<SectionId, SvgIconComponent> = {
+  home: HomeIcon,
+  tech: ComputerIcon,
+  projects: MenuBookIcon,
+};
 
 const skipLinkSx: SxProps<Theme> = {
   position: "absolute",
@@ -157,7 +178,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ activeSectionId }) => {
             onClick={handleToggleMenu}
             sx={{ display: { md: "none" } }}
           >
-            <Icon>{isMenuOpen ? "close" : "menu"}</Icon>
+            {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
           </IconButton>
         </Box>
       </Box>
@@ -171,19 +192,26 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ activeSectionId }) => {
         disableScrollLock
         slotProps={{ list: { "aria-label": t.nav.label } }}
       >
-        {SECTION_ORDER.map((sectionId) => (
-          <MenuItem
-            key={sectionId}
-            component="a"
-            href={`#${sectionId}`}
-            selected={sectionId === activeSectionId}
-            aria-current={getAriaCurrent(sectionId)}
-            onClick={handleCloseMenu}
-            sx={{ minHeight: 44, minWidth: 200 }}
-          >
-            {t.nav[sectionId]}
-          </MenuItem>
-        ))}
+        {SECTION_ORDER.map((sectionId) => {
+          const SectionIcon = SECTION_ICONS[sectionId];
+
+          return (
+            <MenuItem
+              key={sectionId}
+              component="a"
+              href={`#${sectionId}`}
+              selected={sectionId === activeSectionId}
+              aria-current={getAriaCurrent(sectionId)}
+              onClick={handleCloseMenu}
+              sx={{ minHeight: 44, minWidth: 200 }}
+            >
+              <ListItemIcon>
+                <SectionIcon fontSize="small" />
+              </ListItemIcon>
+              <ListItemText>{t.nav[sectionId]}</ListItemText>
+            </MenuItem>
+          );
+        })}
       </Menu>
     </Box>
   );

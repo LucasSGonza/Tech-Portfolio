@@ -1,5 +1,4 @@
 import { Box, Button, IconButton, Tooltip } from "@mui/material";
-import { PixelIcon } from "@/components/PixelIcon";
 import type { SocialLink } from "@/types";
 
 interface SocialLinksProps {
@@ -28,7 +27,8 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ links, ariaLabel, isCo
     >
       {links.map((link) => {
         const externalProps = link.isExternal ? EXTERNAL_LINK_PROPS : {};
-        const icon = <PixelIcon src={link.icon} alt="" size={20} />;
+        const LinkIcon = link.icon;
+        const icon = <LinkIcon fontSize="small" />;
 
         return (
           <Box component="li" key={link.id}>

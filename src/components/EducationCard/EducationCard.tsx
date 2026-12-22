@@ -1,7 +1,7 @@
 import SchoolIcon from "@mui/icons-material/School";
-import { Box, Card, Typography } from "@mui/material";
+import { Card, Typography } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
-import { alpha } from "@mui/material/styles";
+import { IconBox } from "@/components/IconBox";
 
 interface EducationCardProps {
   institution: string;
@@ -17,23 +17,10 @@ const cardSx: SxProps<Theme> = {
   p: 3,
 };
 
-const iconBoxSx: SxProps<Theme> = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: 44,
-  height: 44,
-  borderRadius: 1,
-  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.12),
-  color: "primary.main",
-};
-
 export const EducationCard: React.FC<EducationCardProps> = ({ institution, course, period }) => {
   return (
     <Card sx={cardSx}>
-      <Box sx={iconBoxSx}>
-        <SchoolIcon />
-      </Box>
+      <IconBox icon={SchoolIcon} />
       <Typography variant="h3" component="h3">
         {course}
       </Typography>

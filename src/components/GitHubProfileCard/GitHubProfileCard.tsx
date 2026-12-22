@@ -1,9 +1,9 @@
 import GitHubIcon from "@mui/icons-material/GitHub";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { Box, Card, CardActionArea, Typography } from "@mui/material";
+import { Card, CardActionArea, Typography } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
-import { alpha } from "@mui/material/styles";
 import { useId } from "react";
+import { IconBox } from "@/components/IconBox";
 
 interface GitHubProfileCardProps {
   href: string;
@@ -23,17 +23,6 @@ const actionAreaSx: SxProps<Theme> = {
   p: 3,
   // O Card recorta o conteúdo: o anel de foco fica do lado de dentro.
   "&.Mui-focusVisible": { outlineOffset: -2 },
-};
-
-const iconBoxSx: SxProps<Theme> = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: 44,
-  height: 44,
-  borderRadius: 1,
-  bgcolor: (theme) => alpha(theme.palette.primary.main, 0.12),
-  color: "primary.main",
 };
 
 /** Último card da grade de projetos: link para o perfil no GitHub. */
@@ -56,9 +45,7 @@ export const GitHubProfileCard: React.FC<GitHubProfileCardProps> = ({
         aria-describedby={descriptionId}
         sx={actionAreaSx}
       >
-        <Box component="span" sx={iconBoxSx}>
-          <GitHubIcon />
-        </Box>
+        <IconBox icon={GitHubIcon} />
 
         <Typography component="span" variant="h3">
           {title}

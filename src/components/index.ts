@@ -4,6 +4,7 @@ export { EducationCard } from "./EducationCard";
 export { ExperienceTimeline } from "./ExperienceTimeline";
 export { GitHubProfileCard } from "./GitHubProfileCard";
 export { HeroSection } from "./HeroSection";
+export { IconBox } from "./IconBox";
 export { LanguageSwitcher } from "./LanguageSwitcher";
 export { MobileNavMenu } from "./MobileNavMenu";
 export { ProjectCard } from "./ProjectCard";

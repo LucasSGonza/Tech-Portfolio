@@ -8,11 +8,16 @@ Orientações visuais e de experiência para qualquer elemento de interface. A s
 
 ## Visão Geral
 
-Portfólio pessoal em **uma página única de rolagem**, no estilo de sites de documentação modernos: fundo neutro, tipografia forte, seções com ritmo vertical generoso, cards com borda sutil e microinterações discretas. A página (`HomePage`) tem quatro partes:
+Portfólio pessoal em **uma página única de rolagem**, no estilo de sites de documentação modernos: fundo neutro, tipografia forte, seções com ritmo vertical generoso, cards com borda sutil e microinterações discretas. A página (`HomePage`) tem um header fixo, o hero, cinco seções de conteúdo e o rodapé. As seções aparecem nesta ordem: Início (`#home`), Sobre (`#about`), Tecnologias (`#tech`), Experiências (`#experience`), Formação Acadêmica (`#education`) e Projetos (`#projects`).
 
-- **Header fixo** (`SiteHeader`): `position: sticky`, 64px de altura, fundo semitransparente com `backdrop-filter: blur()` e borda inferior sutil; ganha sombra leve depois que a página rola. À esquerda, o rótulo do portfólio (link para `#home`); no centro (`md+`), os links-âncora Início/Tecnologias/Projetos, com a seção visível sublinhada (2px na cor de acento, `aria-current="true"`); à direita, o seletor de idioma, o botão de tema e, abaixo de `md`, o botão do menu (`MobileNavMenu`). O primeiro elemento focável é o link "pular para o conteúdo", visível só no foco.
-- **Hero** (`HeroSection`, `#home`): rótulo do portfólio como *eyebrow*, o nome do autor (`h1`), a idade e os links sociais (`SocialLinks`), com um brilho radial do acento (~16% de opacidade) que aparece em 0,9s.
-- **Seções de conteúdo** (`ContentSection`, `#tech` e `#projects`): cabeçalho centralizado (título `h2` + introdução, até 680px) e, abaixo, a grade de cards: `TechCard` (2/3/4/6 colunas em `xs`/`sm`/`md`/`lg`) e `ProjectCard` (1/2/3 colunas em `xs`/`md`/`lg`; o card inteiro é um botão que abre o `ProjectDialog`).
+- **Header fixo** (`SiteHeader`): `position: sticky`, 64px de altura, fundo semitransparente com `backdrop-filter: blur()` e borda inferior sutil; ganha sombra leve depois que a página rola. À esquerda, o rótulo do portfólio (link para `#home`); no centro (`lg+`), os links-âncora Início/Sobre/Tecnologias/Experiências/Formação/Projetos, com a seção visível sublinhada (2px na cor de acento, `aria-current="true"`); à direita, o seletor de idioma, o botão de tema e, abaixo de `lg`, o botão do menu (`MobileNavMenu`). O colapso é em `lg` porque os seis links e o rótulo não cabem em 900px. O primeiro elemento focável é o link "pular para o conteúdo", visível só no foco.
+- **Hero** (`HeroSection`, `#home`): o cargo como *eyebrow* (`home.role`), o nome do autor (`h1`), o subtítulo fixo (`PROFILE.adjective`) e os links sociais (`SocialLinks`), com um brilho radial do acento (~16% de opacidade) que aparece em 0,9s.
+- **Seções de conteúdo** (`ContentSection`): cabeçalho centralizado (título `h2` + introdução opcional, até 680px) e, abaixo, o conteúdo:
+  - **Sobre:** `AboutCard`, um único card (até 680px) com os parágrafos; não tem introdução.
+  - **Tecnologias:** grade de `TechCard` (2/3/4/6 colunas em `xs`/`sm`/`md`/`lg`).
+  - **Experiências:** `ExperienceTimeline`, um card por empresa (nome e local) com os cargos em uma linha do tempo vertical, feita só com `@mui/material`: cada cargo tem marcador (e, exceto o último de cada empresa, uma linha até o próximo), título, vínculo, período, descrição e, no cargo atual, o chip "Atual".
+  - **Formação Acadêmica:** grade de `EducationCard` (1/2 colunas em `xs`/`md`).
+  - **Projetos:** grade de `ProjectCard` (1/2/3 colunas em `xs`/`md`/`lg`; o card inteiro é um botão que abre o `ProjectDialog`). O último item é o `GitHubProfileCard`: um link (`a`) para o perfil, com `target="_blank"` e `rel="noopener noreferrer"`, cujo nome acessível avisa que abre em nova aba.
 - **Rodapé** (`SiteFooter`): `© <ano> <nome>` e os links sociais só com ícones.
 
 O conteúdo tem largura máxima de 1080px; o header, de 1440px. As seções têm `scroll-margin-top` igual à altura do header, e o `html` rola com `scroll-behavior: smooth` (salto imediato com `prefers-reduced-motion`). A seção ativa vem do hook `useActiveSection` (IntersectionObserver). Há dois temas: **escuro** (padrão, `#191919`) e **claro** (`#F7F5EF`), alternados pelo visitante.
@@ -32,8 +37,8 @@ O conteúdo tem largura máxima de 1080px; o header, de 1440px. As seções têm
 | `background.elevated` | `#2B2B2B` | `#EDEAE1` | Diálogo, menus, link "pular para o conteúdo" |
 | `text.primary` | `#EDEDED` | `#191919` | Texto principal; fundo dos tooltips (com texto em `background.default`) |
 | `text.secondary` | `#B4B4B4` | `#55524B` | Texto de apoio, links do header, chips |
-| `primary.main` | `#7CB7FF` | `#1D5FBF` | Acento: eyebrow, ícones, seção ativa, foco, hover dos cards |
-| `divider` / `border.main` | `#737373` | `#86827A` | Bordas de controles (botões com contorno) — 3:1 |
+| `primary.main` | `#7CB7FF` | `#1D5FBF` | Acento: eyebrow, ícones, seção ativa, foco, hover dos cards, marcador da linha do tempo e chip "Atual" |
+| `divider` / `border.main` | `#737373` | `#86827A` | Bordas de controles (botões com contorno) e linha da linha do tempo — 3:1 |
 | `border.muted` | `rgba(255,255,255,0.10)` | `rgba(25,25,25,0.12)` | Bordas decorativas (cards, header, rodapé, chips) |
 | `solidButton.main` / `.hover` | `#2F6FD1` / `#285FB3` | `#1D5FBF` / `#174C99` | Botão sólido (`variant="contained"`), sempre com texto `#FFFFFF` |
 | error / warning / success | Padrões do MUI | Padrões do MUI | Feedback de estado |
@@ -48,8 +53,8 @@ O conteúdo tem largura máxima de 1080px; o header, de 1440px. As seções têm
 
 - **Fontes:** **Inter** (400/600/800) para texto e títulos; **JetBrains Mono** (400/600) para eyebrows (`variant="overline"`), chips e o rótulo do header (variante própria `mono`).
 - **Como as fontes são carregadas:** Google Fonts, por `<link>` no `index.html`. Adicionar outra fonte exige aprovação.
-- **Escala tipográfica** (no tema): `h1` `clamp(2.4rem, 6vw, 4.25rem)`, peso 800, `letter-spacing: -0.035em` (só o nome do autor no hero); `h2` `clamp(1.9rem, 4vw, 2.75rem)`, peso 800 (títulos de seção); `h3` 1.125rem, peso 600 (nome do projeto no card); `subtitle1` 1.125rem para introduções, em `text.secondary`; `overline` 0.75rem, `letter-spacing: 0.12em`, maiúsculas. Botões em peso 600, sem caixa alta.
-- **Hierarquia:** um único `h1` (o nome do autor); as seções usam `h2`. Dentro de um `button` (card de projeto) os textos são `span`, sem título semântico.
+- **Escala tipográfica** (no tema): `h1` `clamp(2.4rem, 6vw, 4.25rem)`, peso 800, `letter-spacing: -0.035em` (só o nome do autor no hero); `h2` `clamp(1.9rem, 4vw, 2.75rem)`, peso 800 (títulos de seção); `h3` 1.125rem, peso 600 (empresa na linha do tempo, curso no `EducationCard`, nome nos cards de projeto e do GitHub); o cargo na linha do tempo é um `h4` com a variante `body1` em peso 600; `subtitle1` 1.125rem para introduções, em `text.secondary`; `overline` 0.75rem, `letter-spacing: 0.12em`, maiúsculas. Botões em peso 600, sem caixa alta.
+- **Hierarquia:** um único `h1` (o nome do autor); as seções usam `h2`; dentro delas, `h3` (empresa, curso) e `h4` (cargo, abaixo da empresa). Dentro de um `button` ou de um link em formato de card (cards de projeto e do GitHub) os textos são `span`, sem título semântico.
 
 ### Espaçamento, bordas e sombras
 
@@ -64,7 +69,8 @@ O conteúdo tem largura máxima de 1080px; o header, de 1440px. As seções têm
 - **Biblioteca única:** `@mui/icons-material`, importado **por caminho** (`import HomeIcon from "@mui/icons-material/Home"`) para manter o dev server rápido. Nos dados (`src/util/`), o ícone é o próprio componente (`SvgIconComponent`); quem renderiza é o componente de UI.
 - **Tecnologias e projetos:** o Material Icons não tem as marcas das tecnologias (exceto GitHub, LinkedIn, Android e Apple), então os ícones são aproximações genéricas (ex.: React → `Cyclone`, Java → `Coffee`); o nome sempre aparece ao lado, e o ícone é decorativo (`aria-hidden`, padrão do `SvgIcon`). **Não** use ícones que remetam a franquias (ex.: `CatchingPokemon`).
 - **Idioma:** o botão usa `Translate`; o menu lista só o nome de cada idioma no próprio idioma (endônimo).
-- **Controles utilitários:** `Menu`, `Close`, `LightMode`, `DarkMode`; o menu mobile usa `Home`, `Computer` e `MenuBook` ao lado de cada link.
+- **Controles utilitários:** `Menu`, `Close`, `LightMode`, `DarkMode`; o menu mobile mostra um ícone ao lado de cada link: `Home` (Início), `Person` (Sobre), `Computer` (Tecnologias), `Work` (Experiências), `School` (Formação) e `MenuBook` (Projetos).
+- **Ícone em destaque nos cards:** use o componente `IconBox` (prop `icon: SvgIconComponent`): quadrado de 44px com fundo `alpha(primary.main, 0.12)` e ícone em `primary.main`. É sempre um `span`, para caber dentro de `button` e `a`. Usado por `ProjectCard`, `EducationCard` e `GitHubProfileCard`; não recrie o estilo no card.
 
 ### Regras de identidade
 

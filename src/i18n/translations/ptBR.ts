@@ -1,4 +1,10 @@
-import type { ProjectId, SocialLinkId, TechnologyId } from "@/types";
+import type {
+  CompanyId,
+  ProjectId,
+  RoleId,
+  SocialLinkId,
+  TechnologyId,
+} from "@/types";
 
 export const ptBR = {
   meta: {
@@ -47,6 +53,39 @@ export const ptBR = {
     listLabel: "Lista de tecnologias",
     // Só entram aqui os nomes que mudam conforme o idioma; os demais vêm de `src/util/`.
     localizedNames: { oop: "POO" } satisfies Partial<Record<TechnologyId, string>>,
+  },
+  period: {
+    present: "atual",
+  },
+  experience: {
+    title: "Experiências",
+    intro: "Minha trajetória profissional.",
+    listLabel: "Lista de experiências profissionais",
+    currentChip: "Atual",
+    companies: {
+      softplan: { location: "Remoto" },
+      intelbras: { location: "Santa Catarina, Brasil · Presencial" },
+    } satisfies Record<CompanyId, { location: string }>,
+    roles: {
+      "softplan-full-stack": {
+        title: "Desenvolvedor de Software Full-Stack",
+        employmentType: "Tempo integral",
+        description:
+          "Atuo como Desenvolvedor de Software Full-Stack no time de P&D da Unidade de Gestão Pública, onde sou responsável pelo desenvolvimento, manutenção e suporte dos projetos Cross Components, compartilhados entre os produtos da unidade. Além de desenvolver, contribuo para a criação, manutenção e organização da documentação técnica da equipe sobre esses projetos. Também apoio rotineiramente os times de produto com evolutivas, correções e orientações, solucionando problemas nos ambientes de desenvolvimento, homologação e produção dos clientes.\n\nEmbora cada projeto envolva diversas tecnologias, a stack principal com que trabalho é composta por React, TypeScript e Vite no front-end; Java (8 e 17) com Spring Boot no back-end; e bancos de dados relacionais, especialmente Oracle e SQL Server, com o Liquibase para organizar, desenvolver e versionar os scripts. Fechando o ciclo de ponta a ponta, também mantenho a infraestrutura dos ambientes como código (IaC), gero versões e imagens Docker para deploy e ajusto e aprimoro os pipelines de CI/CD dos projetos Cross Components no GitLab.",
+      },
+      "softplan-intern": {
+        title: "Estagiário de Desenvolvimento",
+        employmentType: "Estágio",
+        description:
+          "Como Estagiário de TI atuei no time de P&D, pertencente à Unidade de Gestão Pública (PUB), desenvolvendo para front-end com as linguagens React.js, Node.js, TypeScript e Vite.js, e Java com Spring boot para o back-end, além de auxiliar na criação e organização da documentação dos projetos produzidos pelo time. Além disso, realizei alguns cursos de capacitação técnica para trabalhar em projetos Java fullstack (struts, hibernate, EJB, etc).",
+      },
+      "intelbras-apprentice": {
+        title: "Aprendiz Industrial em Desenvolvimento Mobile",
+        employmentType: "Meio período",
+        description:
+          "Como Jovem Aprendiz, trabalhei no setor de desenvolvimento de aplicativos de segurança eletrônica (foco em CFTV e Alarmes) da Intelbras, na equipe Squad Apps onde tive a oportunidade de ter contato com desenvolvimento mobile para iOS, utilizando a linguagem Swift, e para Android, utilizando a linguagem Kotlin. Além do aprendizado das linguagens em si, os principais tópicos de estudo foram: Arquiteturas MVC e MVVM, Controle de versão de código com Git e GitHub, Organização e gestão de atividades com base no Scrum, utilizando a plataforma Jira.",
+      },
+    } satisfies Record<RoleId, { title: string; employmentType: string; description: string }>,
   },
   projects: {
     title: "Projetos",

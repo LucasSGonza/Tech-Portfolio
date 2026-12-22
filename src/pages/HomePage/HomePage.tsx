@@ -3,6 +3,7 @@ import type { SxProps, Theme } from "@mui/material";
 import {
   AboutCard,
   ContentSection,
+  ExperienceTimeline,
   GitHubProfileCard,
   HeroSection,
   ProjectCard,
@@ -48,6 +49,7 @@ export const HomePage: React.FC = () => {
   const {
     activeSectionId,
     technologies,
+    experienceCompanies,
     projects,
     selectedProject,
     isDialogOpen,
@@ -84,6 +86,18 @@ export const HomePage: React.FC = () => {
               </Box>
             ))}
           </Box>
+        </ContentSection>
+
+        <ContentSection
+          id={SECTION_IDS.experience}
+          title={t.experience.title}
+          intro={t.experience.intro}
+        >
+          <ExperienceTimeline
+            companies={experienceCompanies}
+            listLabel={t.experience.listLabel}
+            currentLabel={t.experience.currentChip}
+          />
         </ContentSection>
 
         <ContentSection id={SECTION_IDS.projects} title={t.projects.title} intro={t.projects.intro}>

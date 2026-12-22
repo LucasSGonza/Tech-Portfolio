@@ -1,5 +1,6 @@
 export { AboutCard } from "./AboutCard";
 export { ContentSection } from "./ContentSection";
+export { ExperienceTimeline } from "./ExperienceTimeline";
 export { GitHubProfileCard } from "./GitHubProfileCard";
 export { HeroSection } from "./HeroSection";
 export { LanguageSwitcher } from "./LanguageSwitcher";

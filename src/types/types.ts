@@ -83,3 +83,44 @@ export interface LanguageOption {
   /** Nome do idioma no próprio idioma (endônimo) — não é traduzido. */
   label: string;
 }
+
+/** Mês no formato "YYYY-MM". */
+export type YearMonth = `${number}-${number}`;
+
+export interface Period {
+  start: YearMonth;
+  /** `null` indica que o período está em andamento. */
+  end: YearMonth | null;
+}
+
+/** Cargo pronto para exibição: textos já traduzidos e período já formatado. */
+export interface ExperienceTimelineRole {
+  id: string;
+  title: string;
+  employmentType: string;
+  period: string;
+  description: string;
+  isCurrent: boolean;
+}
+
+export interface ExperienceTimelineCompany {
+  id: string;
+  name: string;
+  location: string;
+  roles: ExperienceTimelineRole[];
+}
+
+export type CompanyId = "softplan" | "intelbras";
+
+export type RoleId = "softplan-full-stack" | "softplan-intern" | "intelbras-apprentice";
+
+export interface Role {
+  id: RoleId;
+  period: Period;
+}
+
+export interface Company {
+  id: CompanyId;
+  name: string;
+  roles: Role[];
+}

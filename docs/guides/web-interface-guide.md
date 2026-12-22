@@ -8,15 +8,16 @@ Orientações visuais e de experiência para qualquer elemento de interface. A s
 
 ## Visão Geral
 
-Portfólio pessoal em forma de aparelho portátil estilo "Pokédex" (genérico — sem logotipos, nomes ou elementos gráficos oficiais da franquia), centralizado na página. O aparelho tem três partes:
+Portfólio pessoal em **uma página única de rolagem**, no estilo de sites de documentação modernos: fundo neutro, tipografia forte, seções com ritmo vertical generoso, cards com borda sutil e microinterações discretas. A página (`HomePage`) tem quatro partes:
 
-- **Faixa superior** (`DeviceHeader`): lente redonda e três luzes decorativas (`aria-hidden`), o rótulo do portfólio em texto pequeno e, à direita, um painel com a bandeira do idioma e o botão de tema.
-- **Barra lateral** (`AppSidebar`): coluna de botões colapsável (Início, Tecnologias, Projetos). Em telas pequenas fica recolhida e, ao expandir, sobrepõe a tela.
-- **Tela** (`DeviceFrame`): painel rebaixado com moldura grossa (bezel); é a `<main>`, onde as rotas são renderizadas.
+- **Header fixo** (`SiteHeader`): `position: sticky`, 64px de altura, fundo semitransparente com `backdrop-filter: blur()` e borda inferior sutil; ganha sombra leve depois que a página rola. À esquerda, o rótulo do portfólio (link para `#home`); no centro (`md+`), os links-âncora Início/Tecnologias/Projetos, com a seção visível sublinhada (2px na cor de acento, `aria-current="true"`); à direita, o seletor de idioma, o botão de tema e, abaixo de `md`, o botão do menu (`MobileNavMenu`). O primeiro elemento focável é o link "pular para o conteúdo", visível só no foco.
+- **Hero** (`HeroSection`, `#home`): rótulo do portfólio como *eyebrow*, o nome do autor (`h1`), a idade e os links sociais (`SocialLinks`), com um brilho radial do acento (~16% de opacidade) que aparece em 0,9s.
+- **Seções de conteúdo** (`ContentSection`, `#tech` e `#projects`): cabeçalho centralizado (título `h2` + introdução, até 680px) e, abaixo, a grade de cards: `TechCard` (2/3/4/6 colunas em `xs`/`sm`/`md`/`lg`) e `ProjectCard` (1/2/3 colunas em `xs`/`md`/`lg`; o card inteiro é um botão que abre o `ProjectDialog`).
+- **Rodapé** (`SiteFooter`): `© <ano> <nome>` e os links sociais só com ícones.
 
-Em `md` ou maior o aparelho fica centralizado (largura máxima de 1040px, altura mínima de `min(720px, 100vh - 48px)`); em `xs`/`sm` ocupa a largura toda com margem pequena e cresce com o conteúdo. Há dois temas: **escuro** (padrão — azul sobre um céu noturno com estrelas em pixel) e **claro** (creme e vermelho), alternados pelo visitante.
+O conteúdo tem largura máxima de 1080px; o header, de 1440px. As seções têm `scroll-margin-top` igual à altura do header, e o `html` rola com `scroll-behavior: smooth` (salto imediato com `prefers-reduced-motion`). A seção ativa vem do hook `useActiveSection` (IntersectionObserver). Há dois temas: **escuro** (padrão, `#191919`) e **claro** (`#F7F5EF`), alternados pelo visitante.
 
-- **Onde os tokens estão definidos no código:** `createAppTheme(mode)` em `src/theme/theme.ts`, aplicado pelo `ThemeModeProvider` (`ThemeProvider` + `CssBaseline`). Para mudar um token, altere o tema — nunca o componente.
+- **Onde os tokens estão definidos no código:** `createAppTheme(mode)` em `src/theme/theme.ts`, aplicado pelo `ThemeModeProvider` (`ThemeProvider` + `CssBaseline`). O tema usa `cssVariables: true`, então os tokens também existem como `--mui-palette-*` para o CSS global (`src/css/index.css`: fundo do `html`, `::selection`, barra de rolagem). Para mudar um token, altere o tema — nunca o componente.
 
 > Se o design de referência divergir deste documento, pergunte antes de implementar.
 
@@ -26,47 +27,44 @@ Em `md` ou maior o aparelho fica centralizado (largura máxima de 1040px, altura
 
 | Token | Escuro (padrão) | Claro | Uso |
 |---|---|---|---|
-| `background.default` | `#060A18` | `#F3E7CF` | Fundo da página (no escuro, com estrelas em pixel); fundo do item ativo do menu |
-| `background.paper` | `#0F1B36` | `#FBF4E4` | Barra lateral, slots de ícone, páginas do livro, menus, painel de controles |
-| `primary.main` | `#6FB1FF` | `#A3131F` | Títulos, ícones ativos, item ativo, foco, ações principais |
-| `secondary.main` | `#4570B8` | `#6E1A1A` | Bordas dos slots, capa do livro |
-| `text.primary` | `#E8F0FF` | `#2B2B2B` | Texto principal; fundo dos tooltips (com texto em `background.paper`) |
-| `text.secondary` | `#A8B8D8` | `#5A4A42` | Texto de apoio |
-| `divider` | `#4570B8` | `#6E1A1A` | Divisores e bordas finas |
-| `pokedex.body` | `#1D3F78` | `#C62828` | Corpo do aparelho |
-| `pokedex.edge` | `#0C1E40` | `#7F1414` | Borda externa do aparelho, contorno da lente e das luzes, borda da capa do livro |
-| `pokedex.screen` | `#0B1428` | `#FBF4E4` | Fundo da tela (`<main>`) |
-| `pokedex.bezel` | `#060D1D` | `#3A2A26` | Moldura da tela |
-| `pokedex.lens` | `#7FD4FF` | `#7FD4FF` | Lente da faixa superior |
-| `pokedex.bodyText` | `#E8F0FF` | `#FFF8EE` | Texto sobre o corpo (rótulo da faixa superior), aro e brilho da lente |
-| `pokedex.lights` | `#FF5A5A`, `#FFD23F`, `#5BD16A` | iguais | Luzes decorativas |
+| `background.default` | `#191919` | `#F7F5EF` | Fundo da página e do header (a 80%) |
+| `background.paper` | `#222222` | `#FFFFFF` | Cards |
+| `background.elevated` | `#2B2B2B` | `#EDEAE1` | Diálogo, menus, link "pular para o conteúdo" |
+| `text.primary` | `#EDEDED` | `#191919` | Texto principal; fundo dos tooltips (com texto em `background.default`) |
+| `text.secondary` | `#B4B4B4` | `#55524B` | Texto de apoio, links do header, chips |
+| `primary.main` | `#7CB7FF` | `#1D5FBF` | Acento: eyebrow, ícones, seção ativa, foco, hover dos cards |
+| `divider` / `border.main` | `#737373` | `#86827A` | Bordas de controles (botões com contorno) — 3:1 |
+| `border.muted` | `rgba(255,255,255,0.10)` | `rgba(25,25,25,0.12)` | Bordas decorativas (cards, header, rodapé, chips) |
+| `solidButton.main` / `.hover` | `#2F6FD1` / `#285FB3` | `#1D5FBF` / `#174C99` | Botão sólido (`variant="contained"`), sempre com texto `#FFFFFF` |
 | error / warning / success | Padrões do MUI | Padrões do MUI | Feedback de estado |
 
-- Os tokens `pokedex.*` estendem a paleta do MUI (module augmentation em `theme.ts`) e são usados no `sx` como qualquer outro (`bgcolor: "pokedex.body"`).
-- O `secondary.main` e o `divider` do modo escuro foram clareados em relação à primeira proposta (`#2A4E8C` → `#4570B8`) para as bordas dos slots terem 3:1 sobre a tela (3.72) e sobre `background.paper` (3.46).
-- Contrastes de referência (escuro / claro): `text.primary` sobre a tela 16.0 / 12.9; `text.secondary` sobre a tela 9.2 / 7.7; `primary.main` sobre a tela 8.2 / 7.2; `pokedex.bodyText` sobre o corpo 9.0 / 5.3; tooltip 14.9 / 12.9.
-- As cores **internas** dos SVGs em pixel art são fixas e não dependem do tema.
+- `background.elevated`, `border.*` e `solidButton.*` estendem a paleta do MUI (module augmentation em `theme.ts`) e são usados no `sx` como qualquer outro (`borderColor: "border.muted"`).
+- O botão sólido não usa `primary.main` porque o acento claro do modo escuro não dá contraste com texto branco.
+- Contrastes WCAG 2.1 (sobre `background.default` / `paper` / `elevated`), escuro: `text.primary` 15.02 / 13.59 / 12.09; `text.secondary` 8.48 / 7.67 / 6.83; `primary.main` 8.43 / 7.63 / 6.79; `border.main` 3.71 / 3.36. Claro: `text.primary` 16.13 / 17.58 / 14.62; `text.secondary` 7.15 / 7.79 / 6.48; `primary.main` 5.60 / 6.10 / 5.07; `border.main` 3.51 / 3.83. Botão sólido: 4.87 (escuro) e 6.10 (claro); tooltip 15.02 / 16.13.
+- `border.muted` é decorativa: nenhum card depende dela para ser percebido (o texto e o fundo já o delimitam).
 - **Sempre valide os dois temas** ao criar ou alterar qualquer elemento visual: contraste AA e legibilidade no escuro e no claro.
 
 ### Tipografia
 
-- **Fonte única:** JetBrains Mono em todas as variantes, inclusive títulos. Títulos (`h1`–`h6`) e botões em peso 700. O estilo pixel fica só nos ícones e nos bonecos.
+- **Fontes:** **Inter** (400/600/800) para texto e títulos; **JetBrains Mono** (400/600) para eyebrows (`variant="overline"`), chips e o rótulo do header (variante própria `mono`).
 - **Como as fontes são carregadas:** Google Fonts, por `<link>` no `index.html`. Adicionar outra fonte exige aprovação.
-- **Escala tipográfica:** definida no tema (`h1` 2.25rem, `h2` 1.75rem, `h3` 1.25rem), com `responsiveFontSizes` (os títulos encolhem em telas pequenas). Título de página: `variant="h2" component="h1"`; na Home, o nome do autor é o `h1` (`variant="h1"`). O rótulo do portfólio na faixa superior usa `variant="overline"`.
+- **Escala tipográfica** (no tema): `h1` `clamp(2.4rem, 6vw, 4.25rem)`, peso 800, `letter-spacing: -0.035em` (só o nome do autor no hero); `h2` `clamp(1.9rem, 4vw, 2.75rem)`, peso 800 (títulos de seção); `h3` 1.125rem, peso 600 (nome do projeto no card); `subtitle1` 1.125rem para introduções, em `text.secondary`; `overline` 0.75rem, `letter-spacing: 0.12em`, maiúsculas. Botões em peso 600, sem caixa alta.
+- **Hierarquia:** um único `h1` (o nome do autor); as seções usam `h2`. Dentro de um `button` (card de projeto) os textos são `span`, sem título semântico.
 
 ### Espaçamento, bordas e sombras
 
-- **Unidade base de espaçamento:** 8px (`theme.spacing` padrão do MUI — use `p: 2`, `gap: 3` etc.).
-- **Border-radius:** `0` em tudo (`shape.borderRadius` do tema), para manter o visual pixel. As únicas exceções são a lente e as luzes da faixa superior, que são círculos.
-- **Bordas:** retas e grossas (`border: 4`). Peças do aparelho usam `pokedex.edge`; slots usam `secondary.main`; o destaque (hover, foco, item ativo) troca a cor para `primary.main`.
-- **Sombras:** use a escala `boxShadow` do MUI (`1`–`24`) apenas onde o componente do MUI já a aplica (diálogo, menu). O `Paper` não recebe o clareamento por elevação do modo escuro (`backgroundImage: none` no tema).
+- **Unidade base de espaçamento:** 8px (`theme.spacing` padrão do MUI — use `p: 2`, `gap: 3` etc.). Seções com `pt` de 80px (`xs`) e 112px (`md+`).
+- **Border-radius:** 6px em controles (`shape.borderRadius`, botões e chips), 10px em cards e menus e 15px no diálogo (definidos nos `styleOverrides` do tema).
+- **Bordas:** 1px. Cards usam `border.muted` e trocam para `primary.main` no hover (transição de 150ms); botões com contorno usam `border.main`.
+- **Sombras:** o header ganha `boxShadow: 3` ao rolar; botões não têm elevação (`disableElevation`). O `Paper` não recebe o clareamento por elevação do modo escuro (`backgroundImage: none` no tema).
+- **Medidas de layout:** `theme.layout` (`headerHeight` 64, `headerMaxWidth` 1440, `contentMaxWidth` 1080, `sectionHeaderMaxWidth` 680), lidas no `sx` por função: `maxWidth: (theme) => theme.layout.contentMaxWidth`.
 
-### Ícones e bonecos
+### Ícones
 
-- **Pixel art (identidade do site):** SVGs próprios em `src/assets/icons/` (`menu/`, `flags/`, `tech/`, `projects/`, `social/`), desenhados em grade 16×16 com `shape-rendering="crispEdges"` e um `<path>` por cor. Renderize com o componente `PixelIcon`. Um ícone novo segue a mesma grade e fica na subpasta correspondente — **não** copie texturas ou logotipos de terceiros.
-- **Ícones do menu:** têm uma variante por tema (`home.svg` em rubi para o claro, `home-dark.svg` em azul para o escuro, idem `computer` e `book`); a `AppSidebar` escolhe pelo `mode` de `useThemeMode`.
-- **Bonecos:** `src/assets/minifigures/minifigure-{pt,en,es}.svg`, grade 40×59, com as proporções de uma minifigura clássica (cabeça de cantos arredondados, pescoço, tronco em trapézio, braços abertos com mãos em "C", quadril e pernas). Mesma silhueta, mesmo rosto (sobrancelhas, olhos com brilho, sorriso aberto, sem barba) e mesmo cabelo castanho curto e levemente ondulado; só a roupa e o acessório mudam. Contorno de 1px em tudo. Contorno escuro para ler nos dois temas. Exiba em larguras múltiplas de 40px para os pixels ficarem nítidos.
-- **Controles utilitários** (abrir/fechar menu, fechar diálogo, alternar tema): fonte **Material Icons**, carregada via Google Fonts no `index.html` e usada com o componente `<Icon>` do MUI (ex.: `<Icon>close</Icon>`). O projeto **não** usa `@mui/icons-material`.
+- **Biblioteca única:** `@mui/icons-material`, importado **por caminho** (`import HomeIcon from "@mui/icons-material/Home"`) para manter o dev server rápido. Nos dados (`src/util/`), o ícone é o próprio componente (`SvgIconComponent`); quem renderiza é o componente de UI.
+- **Tecnologias e projetos:** o Material Icons não tem as marcas das tecnologias (exceto GitHub, LinkedIn, Android e Apple), então os ícones são aproximações genéricas (ex.: React → `Cyclone`, Java → `Coffee`); o nome sempre aparece ao lado, e o ícone é decorativo (`aria-hidden`, padrão do `SvgIcon`). **Não** use ícones que remetam a franquias (ex.: `CatchingPokemon`).
+- **Idioma:** o botão usa `Translate`; o menu lista só o nome de cada idioma no próprio idioma (endônimo).
+- **Controles utilitários:** `Menu`, `Close`, `LightMode`, `DarkMode`; o menu mobile usa `Home`, `Computer` e `MenuBook` ao lado de cada link.
 
 ### Regras de identidade
 
@@ -111,7 +109,7 @@ Toda tela ou componente que depende de dados assíncronos trata os quatro estado
 
 ## Imagens e Assets
 
-- Importe imagens de `src/assets/` pelo sistema de módulos (`import minifigure from "@/assets/minifigures/minifigure-pt.svg"`) — **NUNCA** use strings como `"src/assets/..."`, que quebram no build de produção.
+- Importe imagens de `src/assets/` pelo sistema de módulos (`import photo from "@/assets/images/photo.webp"`) — **NUNCA** use strings como `"src/assets/..."`, que quebram no build de produção.
 - Arquivos que precisam de URL fixa (favicon, `robots.txt`) ficam em `public/` e são referenciados a partir da raiz (`/favicon.svg`).
 - Prefira SVG para ícones e ilustrações e formatos modernos (WebP/AVIF) para fotos; defina `width`/`height` para evitar deslocamento de layout.
 

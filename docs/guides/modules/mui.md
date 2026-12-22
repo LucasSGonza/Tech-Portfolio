@@ -54,14 +54,14 @@ export const theme = createTheme({
 - Estilize com a prop `sx` (ou `styled`) — **NUNCA** `style={{}}`.
 - Layout com `Box`, `Stack`, `Container` e `Grid`. Preserve a semântica com `component`: `<Box component="main">`, `<Box component="section">`.
 - Textos com `Typography` — **NUNCA** `<p>`, `<h1>`, `<span>` crus. Use `variant` para o visual e `component` para a semântica: `<Typography variant="h4" component="h1">`.
-- Imagens: `<Box component="img" src={minifigure} alt="Descrição" sx={{ width: 120 }} />`.
+- Imagens: `<Box component="img" src={photo} alt="Descrição" sx={{ width: 120 }} />`.
 - Objetos `sx` grandes ou repetidos em mais de um lugar: extraia para constante tipada (`const cardSx: SxProps<Theme> = { ... }`) ou para um componente dedicado.
 - Responsividade mobile-first com valores por breakpoint: `sx={{ flexDirection: { xs: "column", md: "row" } }}`.
 - Prefira componentes prontos do MUI (`Button`, `TextField`, `Dialog`, `Card`, `Alert`, `Skeleton`, `CircularProgress`) a recriá-los do zero.
 
 ## Ícones
 
-- Siga o padrão já adotado no projeto (`@mui/icons-material` **ou** `<Icon>` com a fonte Material Icons) — não misture os dois. Adicionar `@mui/icons-material` é nova dependência e exige aprovação.
+- O projeto usa `@mui/icons-material`, importado **por caminho** (`import CloseIcon from "@mui/icons-material/Close"`) — **não** use o barrel `"@mui/icons-material"` para valores (só para `import type { SvgIconComponent }`) nem `<Icon>` com fonte de ícones.
 - Botões só com ícone: `<IconButton aria-label="Adicionar produto">`.
 
 ## Exemplo de componente

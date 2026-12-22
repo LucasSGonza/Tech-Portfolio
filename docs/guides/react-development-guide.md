@@ -28,8 +28,8 @@ Fonte da verdade: `package.json` e `.nvmrc`. Estas versões **não devem ser alt
 | Material UI | `@mui/material` ^7.3.4 | Com `@emotion/styled` ^11.14 — ver `modules/mui.md` |
 | React Router DOM | ^7.5.0 | `BrowserRouter` + `Routes` — ver `modules/react-router.md` |
 | ESLint | ^9.9.0 | Flat config + `typescript-eslint` ^8.72.2, `react-hooks`, `react-refresh` |
-| Ícones | SVGs pixel art próprios + Material Icons | SVGs em `src/assets/icons/` (componente `PixelIcon`); fonte Material Icons do Google no `index.html`, usada com `<Icon>` do MUI só em controles utilitários (sem `@mui/icons-material`) |
-| Fontes | JetBrains Mono | Google Fonts carregada no `index.html`; aplicada pelo tema (`src/theme/`) em todas as variantes, inclusive títulos |
+| Ícones | `@mui/icons-material` ^7.3.4 | Mesma versão do `@mui/material`; importe **por caminho** (`import HomeIcon from "@mui/icons-material/Home"`). Não há SVGs próprios nem fonte de ícones — ver "Ícones" no `web-interface-guide.md` |
+| Fontes | Inter + JetBrains Mono | Google Fonts carregadas no `index.html`; Inter no texto e nos títulos, JetBrains Mono em eyebrows, chips e no rótulo do header (aplicadas pelo tema em `src/theme/`) |
 | Tema | Escuro (padrão) e claro | `src/theme/` (`createAppTheme` + `ThemeModeProvider`) + hook `useThemeMode` — ver "Tema escuro e claro" abaixo |
 | Idiomas | Context próprio (sem biblioteca) | `src/i18n/` + hook `useLanguage` — ver "Internacionalização" abaixo |
 
@@ -53,15 +53,15 @@ O site tem três idiomas (`pt-BR`, `en-US`, `es-ES`), sem biblioteca de i18n:
 - **Uso:** `const { t, language, setLanguage } = useLanguage();` (hook de `@/hooks`). **NUNCA** escreva texto visível ao usuário direto no componente — adicione a chave nos três dicionários.
 - **O que não é traduzido:** nomes próprios (tecnologias, projetos) e o nome de cada idioma no seletor ficam em `src/util/`.
 - **Preferência:** salva no `localStorage` por `LanguagePreferenceService`; sem preferência salva, vale o idioma do navegador e, por fim, `pt-BR`.
-- **Novo projeto ou tecnologia:** adicione o id em `src/types/types.ts`, o item em `src/util/projects.ts` ou `technologies.ts`, o ícone em `src/assets/icons/` e, para projetos, o resumo em `projects.summaries` dos três dicionários.
+- **Novo projeto ou tecnologia:** adicione o id em `src/types/types.ts`, o item em `src/util/projects.ts` ou `technologies.ts` (com o ícone de `@mui/icons-material`, importado por caminho) e, para projetos, o resumo em `projects.summaries` dos três dicionários.
 
 ### Tema escuro e claro
 
 Segue o mesmo desenho do idioma:
 
-- **Tema:** `createAppTheme(mode)` em `src/theme/theme.ts` cria o tema do MUI para `"dark"` ou `"light"` (tipo `ThemeMode` de `@/types`). Os tokens extras do aparelho ficam em `palette.pokedex` (module augmentation no mesmo arquivo).
+- **Tema:** `createAppTheme(mode)` em `src/theme/theme.ts` cria o tema do MUI para `"dark"` ou `"light"` (tipo `ThemeMode` de `@/types`). O tema usa `cssVariables: true` (tokens também como `--mui-palette-*`). Os tokens extras (`background.elevated`, `palette.border`, `palette.solidButton`, as medidas de `theme.layout` e a variante tipográfica `mono`) são declarados por module augmentation no mesmo arquivo.
 - **Estado:** `ThemeModeProvider` (`src/theme/ThemeModeProvider.tsx`) guarda o modo, envolve o `ThemeProvider` + `CssBaseline` e expõe `{ mode, toggleMode }` pelo contexto de `src/theme/themeModeContext.ts` (arquivos separados por causa da regra `react-refresh/only-export-components`).
-- **Uso:** `const { mode, toggleMode } = useThemeMode();` (hook de `@/hooks`). Para estilizar, prefira os tokens do tema no `sx`; use `mode` só quando o asset muda por tema (ex.: ícones do menu).
+- **Uso:** `const { mode, toggleMode } = useThemeMode();` (hook de `@/hooks`). Para estilizar, prefira os tokens do tema no `sx`; use `mode` só quando o conteúdo muda por tema (ex.: o ícone do botão de tema).
 - **Preferência:** salva no `localStorage` por `ThemeModePreferenceService` e lida de forma síncrona no primeiro render; sem preferência salva, vale o escuro (`DEFAULT_THEME_MODE`). O tema do sistema operacional (`prefers-color-scheme`) **não** é considerado.
 
 ---
@@ -98,9 +98,7 @@ Segue o mesmo desenho do idioma:
 
 ```
 📁 src/
-├── 📁 assets/          # Imagens, fontes e arquivos importados pelo código
-│   ├── 📁 icons/       # Pixel art 16×16: menu/, flags/, tech/, projects/, social/
-│   └── 📁 minifigures/ # Bonecos em pixel art (40×59), um por idioma
+├── 📁 assets/          # Imagens e arquivos importados pelo código (não existe hoje: é criada com o primeiro arquivo)
 ├── 📁 components/      # Componentes reutilizáveis
 │   ├── 📁 ProductCard/
 │   │   ├── ProductCard.tsx
@@ -210,6 +208,8 @@ function App() {
 
 export default App;
 ```
+
+> Neste projeto há uma única tela: o layout (header, `<main>` e rodapé) fica na `HomePage`, porque o header depende das seções dela para destacar a ativa, e o `App.tsx` só renderiza o roteador.
 
 > `App.tsx` e o arquivo de rotas usam `export default`. Todos os demais componentes, páginas, hooks e serviços usam **named export**.
 

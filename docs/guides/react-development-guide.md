@@ -21,7 +21,7 @@ Fonte da verdade: `package.json` e `.nvmrc`. Estas versões **não devem ser alt
 
 | Tecnologia | Versão | Observação |
 |---|---|---|
-| Node.js | 23.11.0 | `.nvmrc`; `engines`: `^20.19.0 \|\| >=22.12.0 <=23.11.0` (mínimo exigido pelo Vite 7). O Node 23 está fora de suporte — ver "Avisos esperados" abaixo |
+| Node.js | 24.24.0 | Node 24 LTS · `.nvmrc`; `engines`: `^24.0.0` (acima do mínimo exigido pelo Vite 7, `^20.19.0 \|\| >=22.12.0`); `@types/node` ^24 — ver "Avisos esperados" abaixo |
 | React + React DOM | ^18.3.1 | **React 18** — APIs exclusivas do React 19 (`use`, `ref` como prop, Actions, `useActionState`, `useOptimistic`) **não** estão disponíveis |
 | Vite | ^7.3.8 | `@vitejs/plugin-react` ^4.7.0 (compatível com Vite 7, não com Vite 8); dev server na porta 3000 |
 | TypeScript | ^5.5.3 | `strict` ativo; `verbatimModuleSyntax` **não** está ativo, mas use `import type` mesmo assim |
@@ -43,7 +43,9 @@ O `package.json` tem um `overrides` que força `minimatch` `^11.0.8` dentro de `
 
 ### Avisos esperados
 
-Com o Node 23.11.0, o `npm install` exibe um aviso `EBADENGINE` do `eslint-visitor-keys@5`, que pede Node `^20.19.0 || ^22.13.0 || >=24`. O aviso é inofensivo e vem do Node 23 estar fora de suporte. **Não** rebaixe dependências para silenciá-lo, porque isso reintroduz vulnerabilidades. A solução definitiva é migrar para o Node 24 LTS (`.nvmrc` e `engines`), o que exige aprovação.
+Com o Node do `.nvmrc` (24.24.0), o `npm install` não exibe avisos `EBADENGINE`. Se algum aparecer, o Node ativo está fora do `engines` — rode `nvm use` em vez de alterar versões. **Não** rebaixe dependências para silenciar avisos, porque isso reintroduz vulnerabilidades.
+
+O npm 11 (que vem com o Node 24) exibe um aviso `install-scripts` informando que o `postinstall` do `esbuild` não está liberado em `allowScripts`. O aviso é inofensivo: o binário do esbuild vem do pacote opcional da plataforma (`@esbuild/<plataforma>`) e o build funciona sem o script. Liberar o script (`npm install-scripts approve`) altera a configuração do projeto e exige aprovação.
 
 ### Internacionalização
 

@@ -485,7 +485,7 @@ resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
 
 ```jsonc
 // tsconfig que inclui "src"
-"compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["src/*"] } }
+"compilerOptions": { "paths": { "@/*": ["./src/*"] } }
 ```
 
 ---

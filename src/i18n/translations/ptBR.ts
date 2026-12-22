@@ -7,7 +7,10 @@ export const ptBR = {
   nav: {
     label: "Navegação principal",
     home: "Início",
+    about: "Sobre",
     tech: "Tecnologias",
+    experience: "Experiências",
+    education: "Formação",
     projects: "Projetos",
     skipToContent: "Pular para o conteúdo",
     openMenu: "Abrir menu de navegação",

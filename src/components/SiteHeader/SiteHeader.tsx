@@ -104,7 +104,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ activeSectionId }) => {
           </Link>
         </Box>
 
-        <Box component="nav" aria-label={t.nav.label} sx={{ display: { xs: "none", md: "block" } }}>
+        <Box component="nav" aria-label={t.nav.label} sx={{ display: { xs: "none", lg: "block" } }}>
           <Box component="ul" sx={{ display: "flex", gap: 1, listStyle: "none", m: 0, p: 0 }}>
             {SECTION_ORDER.map((sectionId) => (
               <Box component="li" key={sectionId}>
@@ -132,7 +132,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ activeSectionId }) => {
         >
           <LanguageSwitcher />
           <ThemeModeToggle />
-          <Box component="nav" aria-label={t.nav.label} sx={{ display: { xs: "flex", md: "none" } }}>
+          <Box component="nav" aria-label={t.nav.label} sx={{ display: { xs: "flex", lg: "none" } }}>
             <MobileNavMenu activeSectionId={activeSectionId} />
           </Box>
         </Box>

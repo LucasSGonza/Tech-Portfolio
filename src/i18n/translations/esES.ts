@@ -7,7 +7,10 @@ export const esES: Translation = {
   nav: {
     label: "Navegación principal",
     home: "Inicio",
+    about: "Sobre mí",
     tech: "Tecnologías",
+    experience: "Experiencia",
+    education: "Formación",
     projects: "Proyectos",
     skipToContent: "Saltar al contenido",
     openMenu: "Abrir menú de navegación",

@@ -4,7 +4,7 @@ export type Language = "pt-BR" | "en-US" | "es-ES";
 
 export type ThemeMode = "dark" | "light";
 
-export type SectionId = "home" | "tech" | "projects";
+export type SectionId = "home" | "about" | "tech" | "experience" | "education" | "projects";
 
 export type SocialLinkId = "linkedin" | "github" | "email";
 

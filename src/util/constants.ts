@@ -9,11 +9,21 @@ export const ROUTES = {
 /** Ids das seções da página única, na ordem em que aparecem; também são as âncoras (`#tech`). */
 export const SECTION_IDS = {
   home: "home",
+  about: "about",
   tech: "tech",
+  experience: "experience",
+  education: "education",
   projects: "projects",
 } as const satisfies Record<SectionId, SectionId>;
 
-export const SECTION_ORDER = [SECTION_IDS.home, SECTION_IDS.tech, SECTION_IDS.projects] as const;
+export const SECTION_ORDER = [
+  SECTION_IDS.home,
+  SECTION_IDS.about,
+  SECTION_IDS.tech,
+  SECTION_IDS.experience,
+  SECTION_IDS.education,
+  SECTION_IDS.projects,
+] as const;
 
 export const MAIN_CONTENT_ID = "main-content";
 

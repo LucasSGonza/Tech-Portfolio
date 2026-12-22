@@ -1,4 +1,5 @@
 export { ContentSection } from "./ContentSection";
+export { GitHubProfileCard } from "./GitHubProfileCard";
 export { HeroSection } from "./HeroSection";
 export { LanguageSwitcher } from "./LanguageSwitcher";
 export { MobileNavMenu } from "./MobileNavMenu";

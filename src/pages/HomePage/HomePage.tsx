@@ -2,6 +2,7 @@ import { Box } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
 import {
   ContentSection,
+  GitHubProfileCard,
   HeroSection,
   ProjectCard,
   ProjectDialog,
@@ -92,6 +93,14 @@ export const HomePage: React.FC = () => {
                 />
               </Box>
             ))}
+            <Box component="li">
+              <GitHubProfileCard
+                href={PROFILE.githubUrl}
+                title={t.projects.githubCard.title}
+                description={t.projects.githubCard.description}
+                opensInNewTabLabel={t.projects.githubCard.opensInNewTab}
+              />
+            </Box>
           </Box>
         </ContentSection>
       </Box>

@@ -41,7 +41,7 @@ export const ptBR = {
   },
   projects: {
     title: "Projetos",
-    intro: "Meus projetos no GitHub. Selecione um projeto para ver os detalhes.",
+    intro: "Meus principais projetos no GitHub. Selecione um projeto para ver os detalhes.",
     listLabel: "Lista de projetos",
     summaryLabel: "Resumo",
     technologiesLabel: "Tecnologias utilizadas",
@@ -49,6 +49,11 @@ export const ptBR = {
     demo: "Ver demonstração",
     close: "Fechar",
     openDetails: "Ver detalhes do projeto",
+    githubCard: {
+      title: "Ver mais no GitHub",
+      description: "Confira todos os meus repositórios e contribuições no meu perfil.",
+      opensInNewTab: "abre em nova aba",
+    },
     summaries: {
       "stock-manager":
         "Sistema para gerenciar o estoque de produtos de uma loja de forma prática, com foco em usabilidade, e acompanhar o fluxo de caixa. Front-end em React com TypeScript e back-end em Java com Spring Boot e JPA.",

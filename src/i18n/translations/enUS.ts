@@ -40,7 +40,7 @@ export const enUS: Translation = {
   },
   projects: {
     title: "Projects",
-    intro: "My projects on GitHub. Select a project to see the details.",
+    intro: "My main projects on GitHub. Select a project to see its details.",
     listLabel: "Project list",
     summaryLabel: "Summary",
     technologiesLabel: "Technologies used",
@@ -48,6 +48,11 @@ export const enUS: Translation = {
     demo: "View live demo",
     close: "Close",
     openDetails: "View project details",
+    githubCard: {
+      title: "See more on GitHub",
+      description: "Check out all my repositories and contributions on my profile.",
+      opensInNewTab: "opens in a new tab",
+    },
     summaries: {
       "stock-manager":
         "System to manage a store's product inventory in a practical way, focused on usability, which also tracks the store's cash flow. Front-end in React with TypeScript and back-end in Java with Spring Boot and JPA.",

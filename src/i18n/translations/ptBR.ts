@@ -49,13 +49,15 @@ export const ptBR = {
     openDetails: "Ver detalhes do projeto",
     summaries: {
       "stock-manager":
-        "Aplicação web para gerenciar o estoque de produtos de uma loja de forma prática, com foco em usabilidade, e também acompanhar o fluxo de caixa.",
-      "stock-manager-backend":
-        "Servidor back-end do Stock Manager: API em Java com Spring Boot e JPA que atende a aplicação web.",
+        "Sistema para gerenciar o estoque de produtos de uma loja de forma prática, com foco em usabilidade, e acompanhar o fluxo de caixa. Front-end em React com TypeScript e back-end em Java com Spring Boot e JPA.",
+      footdle:
+        "Jogo web no estilo “guesser”: o desafio é adivinhar um jogador aleatório do Brasileirão 2024 por tentativa e erro. Front-end em React com TypeScript e back-end em Go com PostgreSQL.",
       "the-impostor-game":
         "Front-end para jogar “O Impostor” de forma dinâmica e customizada, direto no navegador.",
       "tech-portfolio":
         "Este portfólio: uma SPA para apresentar minha trajetória, minhas tecnologias e meus projetos, em uma página única com tema escuro e claro.",
+      "front-end-sandbox":
+        "Projeto sandbox para desenvolver livremente minhas habilidades de front-end e UI/UX com React e TypeScript.",
       "bot-of-legends": "Chatbot desenvolvido em Python com AIML.",
       "api-pokemon":
         "Projeto desenvolvido nas aulas de Desenvolvimento de APIs do curso Aprendiz Industrial Programador Back-End do SENAI de São José.",

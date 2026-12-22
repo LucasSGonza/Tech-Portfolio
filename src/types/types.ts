@@ -42,9 +42,10 @@ export interface Technology {
 
 export type ProjectId =
   | "stock-manager"
-  | "stock-manager-backend"
+  | "footdle"
   | "the-impostor-game"
   | "tech-portfolio"
+  | "front-end-sandbox"
   | "bot-of-legends"
   | "api-pokemon"
   | "marvel-ios-app"

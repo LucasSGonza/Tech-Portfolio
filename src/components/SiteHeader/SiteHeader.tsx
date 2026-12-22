@@ -1,24 +1,8 @@
-import CloseIcon from "@mui/icons-material/Close";
-import ComputerIcon from "@mui/icons-material/Computer";
-import HomeIcon from "@mui/icons-material/Home";
-import MenuIcon from "@mui/icons-material/Menu";
-import MenuBookIcon from "@mui/icons-material/MenuBook";
-import type { SvgIconComponent } from "@mui/icons-material";
-import {
-  Box,
-  IconButton,
-  Link,
-  ListItemIcon,
-  ListItemText,
-  Menu,
-  MenuItem,
-  useScrollTrigger,
-} from "@mui/material";
+import { Box, Link, useScrollTrigger } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import { useState } from "react";
-import type { MouseEvent } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { MobileNavMenu } from "@/components/MobileNavMenu";
 import { ThemeModeToggle } from "@/components/ThemeModeToggle";
 import { useLanguage } from "@/hooks";
 import type { SectionId } from "@/types";
@@ -28,14 +12,7 @@ interface SiteHeaderProps {
   activeSectionId: SectionId;
 }
 
-const MOBILE_MENU_ID = "site-navigation-menu";
 const HEADER_BLUR = "blur(12px)";
-
-const SECTION_ICONS: Record<SectionId, SvgIconComponent> = {
-  home: HomeIcon,
-  tech: ComputerIcon,
-  projects: MenuBookIcon,
-};
 
 const skipLinkSx: SxProps<Theme> = {
   position: "absolute",
@@ -82,21 +59,7 @@ const navLinkSx: SxProps<Theme> = {
 
 export const SiteHeader: React.FC<SiteHeaderProps> = ({ activeSectionId }) => {
   const { t } = useLanguage();
-  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const hasScrolled = useScrollTrigger({ disableHysteresis: true, threshold: 0 });
-
-  const isMenuOpen = Boolean(menuAnchor);
-
-  const handleToggleMenu = (event: MouseEvent<HTMLElement>) => {
-    setMenuAnchor(isMenuOpen ? null : event.currentTarget);
-  };
-
-  const handleCloseMenu = () => {
-    setMenuAnchor(null);
-  };
-
-  const getAriaCurrent = (sectionId: SectionId) =>
-    sectionId === activeSectionId ? "true" : undefined;
 
   return (
     <Box
@@ -148,7 +111,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ activeSectionId }) => {
                 <Link
                   href={`#${sectionId}`}
                   underline="none"
-                  aria-current={getAriaCurrent(sectionId)}
+                  aria-current={sectionId === activeSectionId ? "true" : undefined}
                   sx={navLinkSx}
                 >
                   {t.nav[sectionId]}
@@ -169,50 +132,11 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ activeSectionId }) => {
         >
           <LanguageSwitcher />
           <ThemeModeToggle />
-          <IconButton
-            color="inherit"
-            aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
-            aria-haspopup="true"
-            aria-controls={isMenuOpen ? MOBILE_MENU_ID : undefined}
-            aria-expanded={isMenuOpen}
-            onClick={handleToggleMenu}
-            sx={{ display: { md: "none" } }}
-          >
-            {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
-          </IconButton>
+          <Box component="nav" aria-label={t.nav.label} sx={{ display: { xs: "flex", md: "none" } }}>
+            <MobileNavMenu activeSectionId={activeSectionId} />
+          </Box>
         </Box>
       </Box>
-
-      {/* Sem trava de rolagem: o link escolhido precisa rolar a página enquanto o menu fecha. */}
-      <Menu
-        id={MOBILE_MENU_ID}
-        anchorEl={menuAnchor}
-        open={isMenuOpen}
-        onClose={handleCloseMenu}
-        disableScrollLock
-        slotProps={{ list: { "aria-label": t.nav.label } }}
-      >
-        {SECTION_ORDER.map((sectionId) => {
-          const SectionIcon = SECTION_ICONS[sectionId];
-
-          return (
-            <MenuItem
-              key={sectionId}
-              component="a"
-              href={`#${sectionId}`}
-              selected={sectionId === activeSectionId}
-              aria-current={getAriaCurrent(sectionId)}
-              onClick={handleCloseMenu}
-              sx={{ minHeight: 44, minWidth: 200 }}
-            >
-              <ListItemIcon>
-                <SectionIcon fontSize="small" />
-              </ListItemIcon>
-              <ListItemText>{t.nav[sectionId]}</ListItemText>
-            </MenuItem>
-          );
-        })}
-      </Menu>
     </Box>
   );
 };

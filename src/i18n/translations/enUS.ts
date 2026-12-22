@@ -35,6 +35,12 @@ export const enUS: Translation = {
       email: "Send an e-mail",
     },
   },
+  about: {
+    title: "About",
+    paragraphs: [
+      "Full-stack developer with 2+ years at Softplan, owning the development, maintenance and support of shared Cross Components (Java/Spring Boot and React/TypeScript) used by every product of a public management unit. Hands-on with authentication (Keycloak), Oracle and SQL Server with Liquibase, GitLab CI/CD and Docker, and with end-to-end customer support. English: B2 (upper-intermediate), with strong technical reading and writing.",
+    ],
+  },
   tech: {
     title: "Technologies",
     intro: "Technologies I work with or have had contact with.",

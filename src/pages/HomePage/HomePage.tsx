@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
 import {
+  AboutCard,
   ContentSection,
   GitHubProfileCard,
   HeroSection,
@@ -70,6 +71,10 @@ export const HomePage: React.FC = () => {
         >
           <SocialLinks links={socialLinks} ariaLabel={t.home.socialLabel} />
         </HeroSection>
+
+        <ContentSection id={SECTION_IDS.about} title={t.about.title}>
+          <AboutCard paragraphs={t.about.paragraphs} />
+        </ContentSection>
 
         <ContentSection id={SECTION_IDS.tech} title={t.tech.title} intro={t.tech.intro}>
           <Box component="ul" aria-label={t.tech.listLabel} sx={techGridSx}>

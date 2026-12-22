@@ -1,3 +1,4 @@
+export { AboutCard } from "./AboutCard";
 export { ContentSection } from "./ContentSection";
 export { GitHubProfileCard } from "./GitHubProfileCard";
 export { HeroSection } from "./HeroSection";

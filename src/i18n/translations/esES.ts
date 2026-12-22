@@ -35,6 +35,12 @@ export const esES: Translation = {
       email: "Enviar correo",
     },
   },
+  about: {
+    title: "Sobre mí",
+    paragraphs: [
+      "Desarrollador full-stack con más de 2 años en Softplan, responsable del desarrollo, el mantenimiento y el soporte de los Cross Components compartidos (Java/Spring Boot y React/TypeScript), utilizados por todos los productos de una unidad de gestión pública. Experiencia práctica con autenticación (Keycloak), Oracle y SQL Server con Liquibase, CI/CD en GitLab y Docker, además de soporte al cliente de principio a fin. Inglés: B2 (intermedio alto), con sólida lectura y escritura técnicas.",
+    ],
+  },
   tech: {
     title: "Tecnologías",
     intro: "Tecnologías con las que trabajo o he tenido contacto.",

@@ -24,7 +24,7 @@ export const esES: Translation = {
     title: "Portafolio técnico de Lucas",
   },
   home: {
-    ageSuffix: "años",
+    role: "Desarrollador de Software Full Stack",
     socialLabel: "Redes sociales y contacto",
     social: {
       linkedin: "LinkedIn",

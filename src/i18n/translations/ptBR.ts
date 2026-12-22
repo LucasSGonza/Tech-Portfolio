@@ -24,7 +24,7 @@ export const ptBR = {
     title: "Portfólio técnico do Lucas",
   },
   home: {
-    ageSuffix: "anos",
+    role: "Desenvolvedor de Software Full Stack",
     socialLabel: "Redes sociais e contato",
     social: {
       linkedin: "LinkedIn",

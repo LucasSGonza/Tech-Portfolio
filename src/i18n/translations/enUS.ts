@@ -2,7 +2,7 @@ import type { Translation } from "./ptBR";
 
 export const enUS: Translation = {
   meta: {
-    title: "Lucas's Tech Portfolio",
+    title: "Tech Portfolio",
   },
   nav: {
     label: "Main navigation",
@@ -24,7 +24,7 @@ export const enUS: Translation = {
     title: "Lucas's Tech Portfolio",
   },
   home: {
-    ageSuffix: "years old",
+    role: "Full Stack Software Developer",
     socialLabel: "Social links and contact",
     social: {
       linkedin: "LinkedIn",

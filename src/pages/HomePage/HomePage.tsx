@@ -62,9 +62,9 @@ export const HomePage: React.FC = () => {
       <Box component="main" id={MAIN_CONTENT_ID} tabIndex={-1} sx={{ "&:focus": { outline: "none" } }}>
         <HeroSection
           id={SECTION_IDS.home}
-          eyebrow={t.header.title}
+          eyebrow={t.home.role}
           title={PROFILE.name}
-          subtitle={`${PROFILE.age} ${t.home.ageSuffix}`}
+          subtitle={PROFILE.adjective}
         >
           <SocialLinks links={socialLinks} ariaLabel={t.home.socialLabel} />
         </HeroSection>

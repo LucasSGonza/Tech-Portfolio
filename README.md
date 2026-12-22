@@ -23,17 +23,18 @@
 
 ## Como rodar
 
-**Pré-requisito:** Node.js `23.11.0` (definido em `.nvmrc`; o `engines` do `package.json` aceita `^20.19.0 || >=22.12.0 <=23.11.0`).
+**Pré-requisito:** Node.js `24.24.0` (Node 24 LTS, definido em `.nvmrc`; o `engines` do `package.json` aceita `^24.0.0`).
 
 ```bash
-nvm use 23.11.0
+nvm install 24.24.0
+nvm use 24.24.0
 npm install
 npm run dev
 ```
 
 O Vite sobe em <http://localhost:3000/Tech-Portfolio/> (porta fixa: se estiver ocupada, o comando falha em vez de trocar de porta) e abre o navegador.
 
-> Com o Node 23, o `npm install` mostra um aviso `EBADENGINE` do `eslint-visitor-keys`. O aviso é esperado e inofensivo.
+> O npm 11 (que vem com o Node 24) mostra no `npm install` um aviso `install-scripts` sobre o `esbuild`. O aviso é esperado e inofensivo.
 
 ### Scripts
 

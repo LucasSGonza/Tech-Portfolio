@@ -1,7 +1,11 @@
 import { Box } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
 import {
+  AboutCard,
   ContentSection,
+  EducationCard,
+  ExperienceTimeline,
+  GitHubProfileCard,
   HeroSection,
   ProjectCard,
   ProjectDialog,
@@ -11,7 +15,7 @@ import {
   TechCard,
 } from "@/components";
 import { useLanguage } from "@/hooks";
-import { MAIN_CONTENT_ID, PROFILE, SECTION_IDS, SOCIAL_LINKS, TECHNOLOGIES } from "@/util";
+import { MAIN_CONTENT_ID, PROFILE, SECTION_IDS, SOCIAL_LINKS } from "@/util";
 import { useHomePage } from "./useHomePage";
 
 const cardGridSx: SxProps<Theme> = {
@@ -22,13 +26,21 @@ const cardGridSx: SxProps<Theme> = {
   p: 0,
 };
 
-const techGridSx: SxProps<Theme> = {
+const techFlexboxSx: SxProps<Theme> = {
+  display: "flex",
+  flexDirection: "row",
+  listStyle: "none",
+  gap: 1,
+  flexWrap: "wrap",
+  m: 0,
+  p: 0
+};
+
+const educationGridSx: SxProps<Theme> = {
   ...cardGridSx,
   gridTemplateColumns: {
-    xs: "repeat(2, minmax(0, 1fr))",
-    sm: "repeat(3, minmax(0, 1fr))",
-    md: "repeat(4, minmax(0, 1fr))",
-    lg: "repeat(6, minmax(0, 1fr))",
+    xs: "minmax(0, 1fr)",
+    md: "repeat(2, minmax(0, 1fr))",
   },
 };
 
@@ -45,6 +57,9 @@ export const HomePage: React.FC = () => {
   const { t } = useLanguage();
   const {
     activeSectionId,
+    technologies,
+    experienceCompanies,
+    educationItems,
     projects,
     selectedProject,
     isDialogOpen,
@@ -62,21 +77,57 @@ export const HomePage: React.FC = () => {
       <Box component="main" id={MAIN_CONTENT_ID} tabIndex={-1} sx={{ "&:focus": { outline: "none" } }}>
         <HeroSection
           id={SECTION_IDS.home}
-          eyebrow={t.header.title}
+          eyebrow={t.home.role}
           title={PROFILE.name}
-          subtitle={`${PROFILE.age} ${t.home.ageSuffix}`}
+          subtitle={PROFILE.adjective}
         >
           <SocialLinks links={socialLinks} ariaLabel={t.home.socialLabel} />
         </HeroSection>
 
+        <ContentSection id={SECTION_IDS.about} title={t.about.title}>
+          <AboutCard paragraphs={t.about.paragraphs} />
+        </ContentSection>
+
         <ContentSection id={SECTION_IDS.tech} title={t.tech.title} intro={t.tech.intro}>
-          <Box component="ul" aria-label={t.tech.listLabel} sx={techGridSx}>
-            {TECHNOLOGIES.map((technology) => (
-              <Box component="li" key={technology.id}>
+          <Box component="ul" aria-label={t.tech.listLabel} sx={techFlexboxSx}>
+            {technologies.map((technology) => (
+              <Box component="li" key={technology.id} sx={{ flex: "1 1 auto" }}>
                 <TechCard name={technology.name} icon={technology.icon} />
               </Box>
             ))}
           </Box>
+        </ContentSection>
+
+        <ContentSection
+          id={SECTION_IDS.experience}
+          title={t.experience.title}
+          intro={t.experience.intro}
+        >
+          <ExperienceTimeline
+            companies={experienceCompanies}
+            listLabel={t.experience.listLabel}
+            currentLabel={t.experience.currentChip}
+          />
+        </ContentSection>
+
+        <ContentSection
+          id={SECTION_IDS.education}
+          title={t.education.title}
+          intro={t.education.intro}
+        >
+          {educationItems.length > 0 && (
+            <Box component="ul" aria-label={t.education.listLabel} sx={educationGridSx}>
+              {educationItems.map((item) => (
+                <Box component="li" key={item.id}>
+                  <EducationCard
+                    institution={item.institution}
+                    course={item.course}
+                    period={item.period}
+                  />
+                </Box>
+              ))}
+            </Box>
+          )}
         </ContentSection>
 
         <ContentSection id={SECTION_IDS.projects} title={t.projects.title} intro={t.projects.intro}>
@@ -91,6 +142,14 @@ export const HomePage: React.FC = () => {
                 />
               </Box>
             ))}
+          </Box>
+          <Box sx={{ mt: 2 }}>
+            <GitHubProfileCard
+              href={PROFILE.githubUrl}
+              title={t.projects.githubCard.title}
+              description={t.projects.githubCard.description}
+              opensInNewTabLabel={t.projects.githubCard.opensInNewTab}
+            />
           </Box>
         </ContentSection>
       </Box>

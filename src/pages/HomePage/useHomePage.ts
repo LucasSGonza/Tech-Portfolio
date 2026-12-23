@@ -1,10 +1,44 @@
 import { useEffect, useState } from "react";
-import { useActiveSection } from "@/hooks";
-import type { Project, ProjectId } from "@/types";
-import { isSectionId, PROJECTS, SECTION_ORDER } from "@/util";
+import { useActiveSection, useLanguage } from "@/hooks";
+import type {
+  EducationItem,
+  ExperienceTimelineCompany,
+  Project,
+  ProjectId,
+  TechnologyId,
+} from "@/types";
+import { COMPANIES, EDUCATION, isSectionId, PROJECTS, SECTION_ORDER, TECHNOLOGIES } from "@/util";
+import { usePeriodFormatter } from "./usePeriodFormatter";
 
 export const useHomePage = () => {
   const activeSectionId = useActiveSection(SECTION_ORDER);
+  const { t } = useLanguage();
+  const { formatPeriod } = usePeriodFormatter();
+
+  const localizedNames: Partial<Record<TechnologyId, string>> = t.tech.localizedNames;
+  const technologies = TECHNOLOGIES.map((technology) => ({
+    ...technology,
+    name: localizedNames[technology.id] ?? technology.name,
+  }));
+
+  const experienceCompanies: ExperienceTimelineCompany[] = COMPANIES.map((company) => ({
+    id: company.id,
+    name: company.name,
+    location: t.experience.companies[company.id].location,
+    roles: company.roles.map((role) => ({
+      id: role.id,
+      ...t.experience.roles[role.id],
+      period: formatPeriod(role.period),
+      isCurrent: role.period.end === null,
+    })),
+  }));
+
+  const educationItems: EducationItem[] = EDUCATION.map((education) => ({
+    id: education.id,
+    institution: education.institution,
+    course: t.education.courses[education.id],
+    period: formatPeriod(education.period),
+  }));
 
   // O projeto selecionado é mantido após fechar para o conteúdo não sumir
   // durante a animação de saída do diálogo.
@@ -44,6 +78,9 @@ export const useHomePage = () => {
 
   return {
     activeSectionId,
+    technologies,
+    experienceCompanies,
+    educationItems,
     projects: PROJECTS,
     selectedProject,
     isDialogOpen,

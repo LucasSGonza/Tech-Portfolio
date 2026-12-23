@@ -19,7 +19,7 @@ Você atua como um **desenvolvedor de software sênior** especializado em React 
 - **Contexto:** portfólio pessoal de desenvolvedor — uma aplicação web (SPA) para expor de maneira visual conhecimentos, projetos e tecnologias mais utilizadas.
 - **Objetivo:** apresentar o perfil profissional do autor de forma clara e visualmente atraente.
 - **Público-alvo:** recrutadores, empresas e outros desenvolvedores que visitam o portfólio.
-- **Funcionalidades principais:** uma página única de rolagem (`HomePage`, em `/`) no estilo de sites de documentação modernos: header fixo (`SiteHeader`: rótulo do portfólio, links-âncora com a seção ativa destacada, seletor de idioma, botão de tema e, em telas pequenas, o menu `MobileNavMenu`), seção **Início** (`#home`, `HeroSection`: nome, idade e redes sociais), **Tecnologias** (`#tech`, cards com ícone e nome) e **Projetos** (`#projects`, cards que abrem um modal de detalhes) e rodapé. Os caminhos antigos `/tech` e `/projects` redirecionam para as seções. Há dois temas alternáveis — **escuro** (padrão, `#191919`) e **claro** (`#F7F5EF`) — e três idiomas (pt-BR, en-US, es-ES). Ícones do `@mui/icons-material`. Todo o conteúdo é estático (`src/util/` e `src/i18n/`); os dados pessoais ficam em `src/util/profile.ts`.
+- **Funcionalidades principais:** uma página única de rolagem (`HomePage`, em `/`) no estilo de sites de documentação modernos: header fixo (`SiteHeader`: rótulo do portfólio, links-âncora com a seção ativa destacada, seletor de idioma, botão de tema e, abaixo de `lg`, o menu `MobileNavMenu`), seção **Início** (`#home`, `HeroSection`: cargo, nome e redes sociais), **Sobre** (`#about`, `AboutCard` com um texto sobre o autor), **Tecnologias** (`#tech`, cards com ícone e nome), **Experiências** (`#experience`, `ExperienceTimeline`: linha do tempo agrupada por empresa, com períodos formatados por `Intl.DateTimeFormat` no idioma ativo), **Formação Acadêmica** (`#education`, `EducationCard`) e **Projetos** (`#projects`, cards que abrem um modal de detalhes e, por último, `GitHubProfileCard`, link para o perfil do GitHub) e rodapé. Os caminhos antigos `/tech` e `/projects` redirecionam para as seções. Há dois temas alternáveis — **escuro** (padrão, `#191919`) e **claro** (`#F7F5EF`) — e três idiomas (pt-BR, en-US, es-ES). Ícones do `@mui/icons-material`. Todo o conteúdo é estático (`src/util/` e `src/i18n/`); os dados pessoais ficam em `src/util/profile.ts`, e os de carreira em `src/util/experiences.ts` e `src/util/education.ts`.
 - **Status:** Finalizado.
 
 Stack e versões: seção "Stack e Versões" de `docs/guides/react-development-guide.md`.
@@ -49,7 +49,7 @@ Stack e versões: seção "Stack e Versões" de `docs/guides/react-development-g
 
 | Ação | Comando |
 |---|---|
-| Instalar dependências | `npm install` (use Node 23.11.0 — `nvm use`) |
+| Instalar dependências | `npm install` (use Node 24.24.0 — `nvm use`) |
 | Servidor de desenvolvimento | `npm run dev` (Vite em `http://localhost:3000/Tech-Portfolio/`, porta fixa) |
 | Build de produção (inclui checagem de tipos) | `npm run build` (`tsc -b && vite build`) |
 | Lint | `npm run lint` |
@@ -141,7 +141,6 @@ Não pergunte sobre detalhes já cobertos pelos documentos — aplique os padrõ
 Código existente que **não segue** estes padrões. Não o use como referência e não o refatore sem pedido. Se a tarefa tocar um desses trechos, aplique o padrão correto no que for alterado e **sugira** (sem aplicar) a correção do restante.
 
 - **Dependências:** `@emotion/react`, peer dependency obrigatória do MUI, não está declarada no `package.json` — está instalada apenas porque o npm resolveu a peer dependency.
-- **Node 23 fora de suporte:** o `npm install` mostra um aviso `EBADENGINE` do `eslint-visitor-keys@5`. O aviso é esperado; não altere versões para silenciá-lo (ver "Avisos esperados" em `docs/guides/react-development-guide.md`).
 - **TypeScript:** `tsconfig.app.json` não é referenciado por `tsconfig.json`. A checagem de tipos de `src/` (e o alias `@/`) vem do próprio `tsconfig.json`.
 - **Artefatos do build:** `npm run build` gera `vite.config.js`, `vite.config.d.ts`, `tsconfig.tsbuildinfo` e `tsconfig.node.tsbuildinfo` na raiz (o `tsconfig.node.json` é `composite` sem `noEmit`), e esses arquivos **não** estão no `.gitignore`. Nunca os inclua em commits; apague-os depois de rodar o build.
 - **Git:** o histórico de commits está em pt-BR, sem escopo (inclui `wip` e `clean`) e foi feito direto em `develop`. Daqui em diante, siga Gitflow e commits semânticos em EN-US.

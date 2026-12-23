@@ -1,5 +1,5 @@
 import { Box, Card, CardActionArea, Chip, Typography } from "@mui/material";
-import { alpha } from "@mui/material/styles";
+import { IconBox } from "@/components/IconBox";
 import type { Project, ProjectId } from "@/types";
 
 interface ProjectCardProps {
@@ -23,7 +23,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   onSelect,
 }) => {
   const summaryId = `project-${project.id}-summary`;
-  const ProjectIcon = project.icon;
 
   return (
     <Card>
@@ -43,21 +42,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           "&.Mui-focusVisible": { outlineOffset: -2 },
         }}
       >
-        <Box
-          component="span"
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 44,
-            height: 44,
-            borderRadius: 1,
-            bgcolor: (theme) => alpha(theme.palette.primary.main, 0.12),
-            color: "primary.main",
-          }}
-        >
-          <ProjectIcon />
-        </Box>
+        <IconBox icon={project.icon} />
 
         <Typography component="span" variant="h3">
           {project.name}

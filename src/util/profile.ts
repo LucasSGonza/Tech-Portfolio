@@ -9,7 +9,7 @@ import type { SocialLink } from "@/types";
  */
 export const PROFILE = {
   name: "Lucas Silva Gonçalves",
-  age: 23,
+  adjective: "made in Brazil",
   linkedinUrl: "https://www.linkedin.com/in/lucas-silvagoncalves/",
   githubUrl: "https://github.com/LucasSGonza",
   email: "lucassilva.goncalves@hotmail.com",

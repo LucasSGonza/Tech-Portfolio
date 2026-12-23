@@ -26,14 +26,14 @@ const cardGridSx: SxProps<Theme> = {
   p: 0,
 };
 
-const techGridSx: SxProps<Theme> = {
-  ...cardGridSx,
-  gridTemplateColumns: {
-    xs: "repeat(2, minmax(0, 1fr))",
-    sm: "repeat(3, minmax(0, 1fr))",
-    md: "repeat(4, minmax(0, 1fr))",
-    lg: "repeat(6, minmax(0, 1fr))",
-  },
+const techFlexboxSx: SxProps<Theme> = {
+  display: "flex",
+  flexDirection: "row",
+  listStyle: "none",
+  gap: 1,
+  flexWrap: "wrap",
+  m: 0,
+  p: 0
 };
 
 const educationGridSx: SxProps<Theme> = {
@@ -89,9 +89,9 @@ export const HomePage: React.FC = () => {
         </ContentSection>
 
         <ContentSection id={SECTION_IDS.tech} title={t.tech.title} intro={t.tech.intro}>
-          <Box component="ul" aria-label={t.tech.listLabel} sx={techGridSx}>
+          <Box component="ul" aria-label={t.tech.listLabel} sx={techFlexboxSx}>
             {technologies.map((technology) => (
-              <Box component="li" key={technology.id}>
+              <Box component="li" key={technology.id} sx={{ flex: "1 1 auto" }}>
                 <TechCard name={technology.name} icon={technology.icon} />
               </Box>
             ))}

@@ -37,9 +37,9 @@ export const PROJECTS: Project[] = [
   // Front-end e back-end ficam em uma organização do GitHub: um card só, apontando para ela.
   {
     id: "stock-manager",
-    name: "Stock Manager",
+    name: "Stock and Cash Management",
     icon: Inventory2Icon,
-    repositoryUrl: `${GITHUB_URL}/Dress-Code-Stock-Manager`,
+    repositoryUrl: `${GITHUB_URL}/Stock-And-Cash-Management`,
     technologies: [typescript, react, vite, mui, java, spring, sql],
   },
   {

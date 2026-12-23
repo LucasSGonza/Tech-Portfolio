@@ -2,12 +2,15 @@ import type { Translation } from "./ptBR";
 
 export const enUS: Translation = {
   meta: {
-    title: "Lucas's Tech Portfolio",
+    title: "Tech Portfolio",
   },
   nav: {
     label: "Main navigation",
     home: "Home",
+    about: "About",
     tech: "Technologies",
+    experience: "Experience",
+    education: "Education",
     projects: "Projects",
     skipToContent: "Skip to content",
     openMenu: "Open navigation menu",
@@ -24,7 +27,7 @@ export const enUS: Translation = {
     title: "Lucas's Tech Portfolio",
   },
   home: {
-    ageSuffix: "years old",
+    role: "Full Stack Software Developer",
     socialLabel: "Social links and contact",
     social: {
       linkedin: "LinkedIn",
@@ -32,14 +35,63 @@ export const enUS: Translation = {
       email: "Send an e-mail",
     },
   },
+  about: {
+    title: "About",
+    paragraphs: [
+      "Full-stack developer with 2+ years at Softplan, owning the development, maintenance and support of shared Cross Components (Java/Spring Boot and React/TypeScript) used by every product of a public management unit. Hands-on with authentication (Keycloak), Oracle and SQL Server with Liquibase, GitLab CI/CD and Docker, and with end-to-end customer support. English: B2 (upper-intermediate), with strong technical reading and writing.",
+    ],
+  },
   tech: {
     title: "Technologies",
     intro: "Technologies I work with or have had contact with.",
     listLabel: "Technology list",
+    localizedNames: { oop: "OOP" },
+  },
+  period: {
+    present: "present",
+  },
+  experience: {
+    title: "Experience",
+    intro: "My professional journey.",
+    listLabel: "Work experience list",
+    currentChip: "Current",
+    companies: {
+      softplan: { location: "Remote" },
+      intelbras: { location: "Santa Catarina, Brazil · On-site" },
+    },
+    roles: {
+      "softplan-full-stack": {
+        title: "Full-Stack Software Developer",
+        employmentType: "Full-time",
+        description:
+          "I work as a Full-Stack Software Developer on the R&D team of the Public Management Unit, where I am responsible for the development, maintenance and support of the Cross Components projects, which are shared across the unit's products. In addition to development, I contribute to creating, maintaining and organizing the team's technical documentation for these projects. I also routinely support the product teams with enhancements, fixes and guidance, solving problems in clients' development, staging and production environments.\n\nAlthough each project involves several technologies, the main stack I work with consists of React, TypeScript and Vite on the front end; Java (8 and 17) with Spring Boot on the back end; and relational databases, especially Oracle and SQL Server, with Liquibase to organize, develop and version the scripts. Closing the end-to-end cycle, I also maintain the environments' infrastructure as code (IaC), build releases and Docker images for deployment, and adjust and improve the CI/CD pipelines of the Cross Components projects on GitLab.",
+      },
+      "softplan-intern": {
+        title: "Software Development Intern",
+        employmentType: "Internship",
+        description:
+          "As an IT Intern, I worked on the R&D team of the Public Management Unit (PUB), developing for the front end with React.js, Node.js, TypeScript and Vite.js, and with Java and Spring Boot for the back end, as well as helping create and organize the documentation of the projects built by the team. I also completed several technical training courses to work on full-stack Java projects (Struts, Hibernate, EJB, etc.).",
+      },
+      "intelbras-apprentice": {
+        title: "Industrial Apprentice in Mobile Development",
+        employmentType: "Part-time",
+        description:
+          "As an apprentice in Brazil's Young Apprentice program, I worked in Intelbras's electronic security app development department (focused on CCTV and alarms), on the Squad Apps team, where I had the opportunity to work with mobile development for iOS, using Swift, and for Android, using Kotlin. Beyond learning the languages themselves, the main study topics were: MVC and MVVM architectures, source code version control with Git and GitHub, and organizing and managing tasks based on Scrum, using Jira.",
+      },
+    },
+  },
+  education: {
+    title: "Education",
+    intro: "My educational background.",
+    listLabel: "Education list",
+    courses: {
+      "unisul-information-systems": "Bachelor's Degree in Information Systems",
+      "senai-back-end-programmer": "Industrial Apprenticeship – Back-end Programmer",
+    },
   },
   projects: {
     title: "Projects",
-    intro: "My projects on GitHub. Select a project to see the details.",
+    intro: "My main projects on GitHub. Select a project to see its details.",
     listLabel: "Project list",
     summaryLabel: "Summary",
     technologiesLabel: "Technologies used",
@@ -47,6 +99,11 @@ export const enUS: Translation = {
     demo: "View live demo",
     close: "Close",
     openDetails: "View project details",
+    githubCard: {
+      title: "See more on GitHub",
+      description: "Check out all my repositories and contributions on my profile.",
+      opensInNewTab: "opens in a new tab",
+    },
     summaries: {
       "stock-manager":
         "System to manage a store's product inventory in a practical way, focused on usability, which also tracks the store's cash flow. Front-end in React with TypeScript and back-end in Java with Spring Boot and JPA.",

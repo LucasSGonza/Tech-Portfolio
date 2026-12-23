@@ -10,7 +10,7 @@ export default defineConfig({
     host: true,
     strictPort: true,
     port: 3000,
-    open: true,
+    open: false,
   },
   resolve: {
     alias: {

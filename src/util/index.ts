@@ -1,4 +1,7 @@
 export { isSectionId, MAIN_CONTENT_ID, ROUTES, SECTION_IDS, SECTION_ORDER } from "./constants";
+export { formatPeriod } from "./dates";
+export { EDUCATION } from "./education";
+export { COMPANIES } from "./experiences";
 export {
   DEFAULT_LANGUAGE,
   isLanguage,

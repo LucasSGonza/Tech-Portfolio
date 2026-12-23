@@ -2,7 +2,7 @@
 
 **Meu Portfólio técnico como Desenvolvedor de Software Full-stack!**
 
-É uma aplicação web (SPA) que expõe de forma visual as **tecnologias** que mais utilizo e tive contato em minha trajetória como desenvolvedor, juntamente dos principais projetos pessoais que desenvolvi. É uma página única de rolagem, no estilo de sites de documentação modernos: header fixo com links para as seções, tema escuro e claro e três idiomas (pt-BR, en-US e es-ES).
+É uma aplicação web (SPA) que expõe de forma visual quem sou, as **tecnologias** que mais utilizo e tive contato em minha trajetória como desenvolvedor, minhas **experiências** profissionais, minha **formação acadêmica** e os principais **projetos** pessoais que desenvolvi. É uma página única de rolagem, no estilo de sites de documentação modernos: header fixo com links para as seções (Início, Sobre, Tecnologias, Experiências, Formação e Projetos), tema escuro e claro e três idiomas (pt-BR, en-US e es-ES).
 
 🌐 **Site publicado:** <https://lucassgonza.github.io/Tech-Portfolio/>
 
@@ -60,16 +60,16 @@ O site é publicado no **GitHub Pages** pelo workflow [`.github/workflows/deploy
 
 ```
 src/
-├── components/    # Componentes reutilizáveis (SiteHeader, HeroSection, ContentSection, TechCard, ProjectCard, ProjectDialog...)
+├── components/    # Componentes reutilizáveis (SiteHeader, HeroSection, ContentSection, AboutCard, TechCard, ExperienceTimeline, EducationCard, ProjectCard, GitHubProfileCard, ProjectDialog...)
 ├── css/           # Estilos globais
 ├── hooks/         # Custom hooks (useActiveSection, useLanguage, useThemeMode)
 ├── i18n/          # Provider de idioma e dicionários pt-BR, en-US e es-ES
-├── pages/         # HomePage: a página única com as seções Início, Tecnologias e Projetos
+├── pages/         # HomePage: a página única com as seções Início, Sobre, Tecnologias, Experiências, Formação e Projetos
 ├── routes/        # Rota única e redirecionamentos dos caminhos antigos (WebRouter)
 ├── services/      # Persistência das preferências de idioma e de tema
 ├── theme/         # Tema do MUI (escuro e claro) e provider de tema
 ├── types/         # Tipos compartilhados
-└── util/          # Dados estáticos (perfil, tecnologias, projetos) e constantes
+└── util/          # Dados estáticos (perfil, tecnologias, experiências, formação, projetos) e constantes
 ```
 
 O fluxo segue a arquitetura em camadas **UI → hooks → services**. Cada pasta expõe um `index.ts` e os imports entre pastas usam o alias `@/` (que aponta para `src/`).

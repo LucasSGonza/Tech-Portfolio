@@ -3,6 +3,9 @@ import ComputerIcon from "@mui/icons-material/Computer";
 import HomeIcon from "@mui/icons-material/Home";
 import MenuIcon from "@mui/icons-material/Menu";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
+import PersonIcon from "@mui/icons-material/Person";
+import SchoolIcon from "@mui/icons-material/School";
+import WorkIcon from "@mui/icons-material/Work";
 import type { SvgIconComponent } from "@mui/icons-material";
 import { IconButton, ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
 import { useState } from "react";
@@ -19,11 +22,14 @@ const MENU_ID = "site-navigation-menu";
 
 const SECTION_ICONS: Record<SectionId, SvgIconComponent> = {
   home: HomeIcon,
+  about: PersonIcon,
   tech: ComputerIcon,
+  experience: WorkIcon,
+  education: SchoolIcon,
   projects: MenuBookIcon,
 };
 
-/** Botão e lista de links-âncora do header em telas abaixo de `md`. */
+/** Botão e lista de links-âncora do header em telas abaixo de `lg`. */
 export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({ activeSectionId }) => {
   const { t } = useLanguage();
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);

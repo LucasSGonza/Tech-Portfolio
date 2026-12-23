@@ -6,9 +6,9 @@ import type { ReactNode } from "react";
 interface HeroSectionProps {
   id: string;
   /** Rótulo curto acima do título. */
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   children?: ReactNode;
 }
 

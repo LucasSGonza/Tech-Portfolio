@@ -53,7 +53,10 @@ O site tem três idiomas (`pt-BR`, `en-US`, `es-ES`), sem biblioteca de i18n:
 
 - **Dicionários:** `src/i18n/translations/ptBR.ts`, `enUS.ts` e `esES.ts`. O `ptBR.ts` define o tipo `Translation`; os outros dois são tipados por ele, então uma chave faltando é erro de compilação.
 - **Uso:** `const { t, language, setLanguage } = useLanguage();` (hook de `@/hooks`). **NUNCA** escreva texto visível ao usuário direto no componente — adicione a chave nos três dicionários.
-- **O que não é traduzido:** nomes próprios (tecnologias, projetos) e o nome de cada idioma no seletor ficam em `src/util/`.
+- **O que não é traduzido:** nomes próprios (tecnologias, projetos, empresas e instituições) e o nome de cada idioma no seletor ficam em `src/util/`.
+- **Exceção, nomes de tecnologia que mudam com o idioma:** só eles vão em `tech.localizedNames` (ex.: `oop` é "POO" em `ptBR.ts` e "OOP" em `enUS.ts`; no `ptBR.ts`, `satisfies Partial<Record<TechnologyId, string>>`). O `useHomePage` exibe `localizedNames[id] ?? technology.name`.
+- **Textos de experiências e formação:** mapeados por id em `experience.roles`, `experience.companies` e `education.courses` (no `ptBR.ts`, com `satisfies Record<Id, ...>`); ids, períodos e nomes de empresas e instituições ficam em `src/util/experiences.ts` e `src/util/education.ts`.
+- **Períodos:** datas `"YYYY-MM"` (`end: null` = em andamento), formatadas no idioma ativo (mês abreviado + ano, via `Intl.DateTimeFormat`) por `formatPeriod` (`src/util/dates.ts`); na página, use o hook `usePeriodFormatter` (`src/pages/HomePage/`). O rótulo de "atual" vem de `period.present`.
 - **Preferência:** salva no `localStorage` por `LanguagePreferenceService`; sem preferência salva, vale o idioma do navegador e, por fim, `pt-BR`.
 - **Novo projeto ou tecnologia:** adicione o id em `src/types/types.ts`, o item em `src/util/projects.ts` ou `technologies.ts` (com o ícone de `@mui/icons-material`, importado por caminho) e, para projetos, o resumo em `projects.summaries` dos três dicionários.
 
@@ -482,7 +485,7 @@ resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
 
 ```jsonc
 // tsconfig que inclui "src"
-"compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["src/*"] } }
+"compilerOptions": { "paths": { "@/*": ["./src/*"] } }
 ```
 
 ---

@@ -80,7 +80,7 @@ O fluxo segue a arquitetura em camadas **UI → hooks → services**. Cada pasta
 
 - **Gitflow:** `main` (produção) e `develop` (integração); novas funcionalidades em `feature/*` a partir de `develop`, sempre integradas por Pull Request.
 - **Commits semânticos:** [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/) em inglês, no formato `type(scope): description`.
-- **Versionamento:** [SemVer](https://semver.org/lang/pt-BR/), com tag `vX.Y.Z` a cada release (versão atual `0.0.0`, ainda sem tags).
+- **Versionamento:** [SemVer](https://semver.org/lang/pt-BR/), com tag `vX.Y.Z` a cada release (versão atual `0.2.1`).
 - **Qualidade:** `npm run build` e `npm run lint` precisam passar antes de abrir um PR.
 
 ## Documentação

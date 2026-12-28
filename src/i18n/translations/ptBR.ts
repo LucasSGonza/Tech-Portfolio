@@ -45,7 +45,9 @@ export const ptBR = {
   about: {
     title: "Sobre",
     paragraphs: [
-      "Desenvolvedor full-stack com mais de 2 anos na Softplan, responsável pelo desenvolvimento, manutenção e suporte dos Cross Components compartilhados (Java/Spring Boot e React/TypeScript), usados por todos os produtos de uma unidade de gestão pública. Experiência prática com autenticação (Keycloak), Oracle e SQL Server com Liquibase, CI/CD no GitLab e Docker, além de suporte ao cliente de ponta a ponta. Inglês: B2 (intermediário avançado), com ótima leitura e escrita técnicas.",
+      "Desenvolvedor full-stack, formado em Sistemas de Informação pela UNISUL e na área de TI desde 2023. Atualmente, trabalho principalmente com Java (8, 17 e 21), Spring Boot, JPA e Hibernate no back-end; React, TypeScript e Vite no front-end; e bancos relacionais, como Oracle e SQL Server, com scripts SQL e PL/SQL versionados em Liquibase.",
+      "Também organizo e padronizo projetos com GitFlow, tags e releases, cuido das pipelines de CI/CD no GitLab, dos testes aos deploys, e documento arquitetura, funcionalidades e guias, adaptando a abordagem ao público: desenvolvedores, analistas, gestores ou diretores. Além disso, dou suporte direto a clientes, investigando problemas em seus ambientes com IaC e Rancher. Mais recentemente, venho definindo regras, padrões e testes para um fluxo de desenvolvimento com agentes de IA seguro e rastreável, baseado em SDD (Spec-Driven Development).",
+      'No começo da carreira, ser "full-stack" me parecia um desafio enorme. Hoje é o jeito como gosto de trabalhar: acompanhar uma ideia da tela ao banco, até chegar a quem vai usar.',
     ],
   },
   tech: {

@@ -32,7 +32,7 @@ Stack e versões: seção "Stack e Versões" de `docs/guides/react-development-g
 |---|---|---|
 | **Gitflow** | `main` (produção) e `develop` (integração) já existem · novas features em `feature/*` a partir de `develop` · `release/*` e `hotfix/*` | `docs/rules/engineering.md` |
 | **Commits semânticos** | Conventional Commits 1.0: `type(scope): description`, em EN-US | `docs/rules/engineering.md` |
-| **Versionamento semântico** | SemVer `MAJOR.MINOR.PATCH` + tag `vX.Y.Z` a cada release/hotfix · versão atual `0.0.0`, ainda sem tags | `docs/rules/engineering.md` |
+| **Versionamento semântico** | SemVer `MAJOR.MINOR.PATCH` + tag `vX.Y.Z` a cada release/hotfix · versão atual `0.2.1` | `docs/rules/engineering.md` |
 | **Pull Requests** | Toda branch entra no destino via PR com descrição e checklist | `docs/rules/engineering.md` |
 | **Princípios de código** | Clean Code, SOLID (ênfase em SRP), DRY, KISS, YAGNI | `docs/rules/engineering.md` |
 | **Lint e formatação** | ESLint (flat config + regras de hooks) · sem Prettier: siga o estilo do arquivo | `docs/rules/engineering.md` |
